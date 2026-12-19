@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){try{if(localStorage.getItem('pb_gb_priv_dark_mode_v3')==='1'){var d=document.documentElement;d.classList.add('modo-oscuro');d.style.backgroundColor='#0b1220';d.style.colorScheme='dark';}}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1d4ed8">
+    <title>Pisos Brillantes · Gestión y Bienestar</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="img/Icono.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/pwa/icon-192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js" defer></script>
+    <link rel="stylesheet" href="css/gestion-bienestar.css?v=4.3.0">
+</head>
+<body data-gb-page="index">
+    <!-- PANTALLA DE REGALO (CUMPLEAÑOS HOY) -->
+    <div id="pantallaRegalo" onclick="GB.abrirRegalo()">
+        <div class="regalo-icono">🎁</div>
+        <div class="regalo-texto">¡Toca el regalo!</div>
+    </div>
+
+    <!-- MODAL DE CELEBRACIÓN DE CUMPLEAÑOS -->
+    <div id="birthdayCelebrationModal" class="celebration-modal">
+        <button type="button" class="cerrar-celebration-modal" onclick="GB.cerrarModalCelebracion()" aria-label="Cerrar celebración">✖</button>
+        <div class="celebration-modal-content">
+            <div id="celebration-body"></div>
+            <p id="mensajeCumple"></p>
+        </div>
+    </div>
+
+    <!-- PANTALLA DE CARGA UNIFICADA -->
+    <div id="overlay" role="status" aria-live="polite">
+        <div class="spinner"></div>
+        <div id="loadingMessage">
+            <p>Por favor espera un momento...</p>
+        </div>
+    </div>
+
+    <!-- ==================== BARRA SUPERIOR ==================== -->
+    <header class="sup-topbar">
+        <div class="sup-topbar-inner">
+            <div class="sup-brand">
+                <span class="sup-brand-mark">
+                    <img src="img/Icono.png" alt="Pisos Brillantes">
+                </span>
+                <span class="sup-brand-text">
+                    <span class="sup-brand-title">Gestión y Bienestar</span>
+                    <span class="sup-brand-sub">Pisos Brillantes</span>
+                </span>
+            </div>
+
+            <div class="sup-topbar-actions">
+                <button type="button" class="gift-header-button" id="botonCumple" onclick="GB.abrirCelebracionDesdeBoton()" title="Ver celebración de cumpleaños" aria-label="Ver celebración de cumpleaños">
+                    🎁
+                </button>
+                <button type="button" class="sup-icon-btn" id="btnLoginTheme" onclick="GB.alternarModoOscuro()" title="Cambiar apariencia" aria-label="Cambiar apariencia">
+                    <i class="fas fa-moon" id="themeToggleIcon"></i>
+                </button>
+                <button type="button" class="sup-account-btn" id="btnAccountSession" onclick="GB.abrirModalCuenta()" style="display:none;" aria-label="Mi cuenta">
+                    <span class="sup-account-avatar" id="topbarAvatar">U</span>
+                    <span class="sup-account-meta">
+                        <span class="sup-account-name" id="topbarNombre">Colaborador</span>
+                        <span class="sup-account-role" id="topbarProyecto">Proyecto</span>
+                    </span>
+                    <i class="fas fa-chevron-down sup-account-chevron"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="sup-main">
+        <!-- ==================== PANTALLA DE INICIO DE SESIÓN ==================== -->
+        <section id="login-view" class="sup-gate-wrap">
+            <div class="sup-gate-card">
+                <div class="sup-gate-icon">
+                    <img src="img/Icono.png" alt="Pisos Brillantes" class="sup-gate-logo">
+                </div>
+                <h1 class="sup-gate-title" id="loginHeading">Iniciar sesión</h1>
+                <p class="sup-gate-sub" id="loginSubtitle">Selecciona tu proyecto e ingresa tu número de identidad.</p>
+
+                <div id="loginAlert" class="sup-gate-error" role="alert"></div>
+
+                <!-- Paso 1: Proyecto, Ubicación e Identidad -->
+                <form id="login-step1-form" novalidate>
+                    <div class="sup-gate-field">
+                        <label for="login-proyecto">Proyecto</label>
+                        <select id="login-proyecto" required>
+                            <option value="">Cargando proyectos...</option>
+                        </select>
+                    </div>
+
+                    <div class="sup-gate-field" id="wrap-login-ubicacion" style="display:none;">
+                        <label for="login-ubicacion">Ubicación</label>
+                        <select id="login-ubicacion">
+                            <option value="">Selecciona tu ubicación...</option>
+                        </select>
+                    </div>
+
+                    <div class="sup-gate-field">
+                        <label for="login-identidad">Número de identidad</label>
+                        <input type="text" id="login-identidad" placeholder="Ej: 0801-1990-12345" inputmode="numeric" autocomplete="username" required maxlength="15">
+                    </div>
+
+                    <button type="submit" class="sup-gate-submit">
+                        <span>Continuar</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Paso 2A: Ingresar contraseña existente -->
+                <form id="login-pwd-form" style="display:none;" novalidate>
+                    <div class="gb-login-user-badge">
+                        <div class="gb-login-user-avatar" id="loginPwdAvatar">U</div>
+                        <div class="gb-login-user-info">
+                            <div class="gb-login-user-name" id="loginPwdNombre">Colaborador</div>
+                            <div class="gb-login-user-meta" id="loginPwdMeta">Proyecto</div>
+                        </div>
+                    </div>
+
+                    <div class="sup-gate-field">
+                        <label for="login-password">Contraseña</label>
+                        <div class="sup-pwd-wrap">
+                            <input type="password" id="login-password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required maxlength="64">
+                            <button type="button" class="sup-pwd-toggle" onclick="GB.togglePwd('login-password', this)" aria-label="Mostrar u ocultar contraseña">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="gb-btn-row">
+                        <button type="button" class="gb-btn-secondary" onclick="GB.volverPasoIdentidad()">Cambiar</button>
+                        <button type="submit" class="gb-btn-primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Ingresar</span>
+                        </button>
+                    </div>
+
+                    <div class="sup-gate-footnote">
+                        ¿Olvidaste tu contraseña? Solicita a tu supervisor o administrador que la reinicie.
+                    </div>
+                </form>
+
+                <!-- Paso 2B: Crear contraseña inicial o después de reinicio -->
+                <form id="first-pwd-form" style="display:none;" novalidate>
+                    <div class="sup-gate-info">
+                        <i class="fas fa-shield-alt"></i>
+                        <span id="firstPwdMensaje">¡Hola! Crea tu contraseña personal para proteger tu acceso.</span>
+                    </div>
+
+                    <div class="sup-gate-field">
+                        <label for="first-pwd-1">Nueva contraseña</label>
+                        <div class="sup-pwd-wrap">
+                            <input type="password" id="first-pwd-1" placeholder="Mínimo 4 caracteres" autocomplete="new-password" required minlength="4" maxlength="64">
+                            <button type="button" class="sup-pwd-toggle" onclick="GB.togglePwd('first-pwd-1', this)" aria-label="Mostrar u ocultar contraseña">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sup-gate-field">
+                        <label for="first-pwd-2">Confirmar contraseña</label>
+                        <div class="sup-pwd-wrap">
+                            <input type="password" id="first-pwd-2" placeholder="Repite tu contraseña" autocomplete="new-password" required minlength="4" maxlength="64">
+                            <button type="button" class="sup-pwd-toggle" onclick="GB.togglePwd('first-pwd-2', this)" aria-label="Mostrar u ocultar contraseña">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="gb-btn-row">
+                        <button type="button" class="gb-btn-secondary" onclick="GB.volverPasoIdentidad()">Volver</button>
+                        <button type="submit" class="gb-btn-primary">
+                            <i class="fas fa-check"></i>
+                            <span>Guardar e ingresar</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== PORTAL DEL COLABORADOR (MENÚ DE SERVICIOS) ==================== -->
+        <div id="app-view" class="sup-hub" style="display:none;">
+            <section id="hub-home-view" class="gb-view-section active">
+                <div class="sup-greeting-row">
+                    <div class="sup-greeting-copy">
+                        <h1 class="sup-greeting-title" id="hubGreetingTitle">Hola</h1>
+                        <p class="sup-greeting-sub" id="hubGreetingSub"></p>
+                    </div>
+                    <div class="sup-date-line" id="hubFechaActual"></div>
+                </div>
+
+                <div>
+                    <div class="sup-section-label">Servicios del colaborador</div>
+                    <div class="sup-modules-grid">
+                        <a class="sup-module-card" href="permisos.html">
+                            <span class="sup-module-icon">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </span>
+                            <span class="sup-module-body">
+                                <span class="sup-module-title">Gestión de Permisos</span>
+                                <span class="sup-module-desc">Solicitar permisos por días u horas y consultar su estado</span>
+                            </span>
+                            <i class="fas fa-chevron-right sup-module-arrow"></i>
+                        </a>
+
+                        <a class="sup-module-card" href="buzon.html">
+                            <span class="sup-module-icon tone-indigo">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </span>
+                            <span class="sup-module-body">
+                                <span class="sup-module-title">Buzón de Sugerencias</span>
+                                <span class="sup-module-desc">Comparte ideas, comentarios o mejoras con coordinación</span>
+                            </span>
+                            <i class="fas fa-chevron-right sup-module-arrow"></i>
+                        </a>
+
+                        <a class="sup-module-card" href="encuesta.html">
+                            <span class="sup-module-icon tone-teal">
+                                <i class="fa-solid fa-poll"></i>
+                            </span>
+                            <span class="sup-module-body">
+                                <span class="sup-module-title">Encuesta de Clima Laboral</span>
+                                <span class="sup-module-desc">Evalúa el ambiente de trabajo y el trato en tu proyecto</span>
+                            </span>
+                            <i class="fas fa-chevron-right sup-module-arrow"></i>
+                        </a>
+
+                        <a class="sup-module-card" href="carnet.html">
+                            <span class="sup-module-icon tone-amber">
+                                <i class="fa-solid fa-id-card"></i>
+                            </span>
+                            <span class="sup-module-body">
+                                <span class="sup-module-title">Solicitud de Carnet</span>
+                                <span class="sup-module-desc">Solicita tu carnet nuevo o reposición por extravío o deterioro</span>
+                            </span>
+                            <i class="fas fa-chevron-right sup-module-arrow"></i>
+                        </a>
+
+                        <a class="sup-module-card" href="participacion.html">
+                            <span class="sup-module-icon tone-green">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </span>
+                            <span class="sup-module-body">
+                                <span class="sup-module-title">Registro de Participación</span>
+                                <span class="sup-module-desc">Confirma tu asistencia a charlas y capacitaciones activas</span>
+                            </span>
+                            <i class="fas fa-chevron-right sup-module-arrow"></i>
+                        </a>
+
+                        <a class="sup-module-card" href="cumpleanos.html">
+                            <span class="sup-module-icon tone-rose">
+                                <i class="fa-solid fa-birthday-cake"></i>
+                            </span>
+                            <span class="sup-module-body">
+                                <span class="sup-module-title">Cumpleañeros del Mes</span>
+                                <span class="sup-module-desc">Consulta el calendario de cumpleaños de tu equipo</span>
+                            </span>
+                            <i class="fas fa-chevron-right sup-module-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ==================== MODAL: MI CUENTA (SIMPLIFICADO EN UNA SOLA VISTA) ==================== -->
+    <div id="perfil-modal" class="gb-modal" role="dialog" aria-modal="true" aria-labelledby="tituloPerfilModal">
+        <div class="gb-modal-dialog is-narrow">
+            <div class="gb-modal-header">
+                <h2 id="tituloPerfilModal"><i class="fas fa-user-circle"></i> Mi cuenta</h2>
+                <button type="button" class="cuenta-close-btn" onclick="GB.cerrarModal('perfil-modal')" aria-label="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="gb-modal-body">
+                <div class="cuenta-profile">
+                    <div class="cuenta-profile-avatar" id="perfilFotoLg">U</div>
+                    <div class="cuenta-profile-info">
+                        <div class="cuenta-profile-name" id="perfilNombreLg">Colaborador</div>
+                        <div class="cuenta-profile-sub" id="perfilCargoLg">Proyecto</div>
+                    </div>
+                </div>
+
+                <div class="cuenta-setting-row">
+                    <div>
+                        <div class="cuenta-setting-title">
+                            <i class="fas fa-moon"></i>
+                            <span>Modo oscuro</span>
+                        </div>
+                        <div class="cuenta-setting-desc" id="gbThemeDarkDesc">Tema claro activo en todo el módulo</div>
+                    </div>
+                    <label class="cuenta-switch" aria-label="Activar o desactivar modo oscuro">
+                        <input type="checkbox" id="gbThemeDarkToggle" onchange="GB.alternarModoOscuro()">
+                        <span class="cuenta-switch-track"></span>
+                        <span class="cuenta-switch-knob"></span>
+                    </label>
+                </div>
+
+                <div class="cuenta-actions-list">
+                    <button type="button" class="cuenta-row-btn is-danger" onclick="GB.cerrarModal('perfil-modal'); GB.cerrarSesion();">
+                        <span class="cuenta-row-icon"><i class="fas fa-right-from-bracket"></i></span>
+                        <span class="cuenta-row-copy">
+                            <div class="cuenta-row-title">Cerrar sesión</div>
+                            <div class="cuenta-row-sub">Salir de tu cuenta en este dispositivo</div>
+                        </span>
+                        <i class="fas fa-chevron-right cuenta-row-chevron"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config-bienestar.js?v=4.3.0"></script>
+    <script src="js/mensajes-motivacionales.js?v=4.3.0"></script>
+    <script src="js/db-bienestar.js?v=4.3.0"></script>
+    <script src="js/bienestar-firebase.js?v=4.3.0"></script>
+    <script src="js/gestion-bienestar.js?v=4.3.0"></script>
+</body>
+</html>

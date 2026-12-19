@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){try{if(localStorage.getItem('pb_gb_priv_dark_mode_v3')==='1'){var d=document.documentElement;d.classList.add('modo-oscuro');d.style.backgroundColor='#0b1220';d.style.colorScheme='dark';}}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1d4ed8">
+    <title>Cumpleañeros del Mes · Gestión y Bienestar</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="img/Icono.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/pwa/icon-192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js" defer></script>
+    <link rel="stylesheet" href="css/gestion-bienestar.css?v=4.3.0">
+</head>
+<body data-gb-page="cumpleanos">
+    <!-- MODAL DE CELEBRACIÓN DE CUMPLEAÑOS -->
+    <div id="birthdayCelebrationModal" class="celebration-modal">
+        <button type="button" class="cerrar-celebration-modal" onclick="GB.cerrarModalCelebracion()" aria-label="Cerrar celebración">✖</button>
+        <div class="celebration-modal-content">
+            <div id="celebration-body"></div>
+            <p id="mensajeCumple"></p>
+        </div>
+    </div>
+
+    <!-- VISOR DE IMÁGENES -->
+    <div id="photoViewerOverlay" onclick="GB.cerrarVisorFoto()">
+        <button type="button" class="photo-viewer-close" onclick="GB.cerrarVisorFoto()" aria-label="Cerrar visor">&times;</button>
+        <img id="photoViewerImg" src="" alt="Evidencia" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- PANTALLA DE CARGA UNIFICADA -->
+    <div id="overlay" role="status" aria-live="polite">
+        <div class="spinner"></div>
+        <div id="loadingMessage">
+            <p>Por favor espera un momento...</p>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="sup-topbar">
+        <div class="sup-topbar-inner">
+            <a href="index.html" class="sup-brand sup-brand-btn" aria-label="Ir al inicio de Gestión y Bienestar">
+                <span class="sup-brand-mark">
+                    <img src="img/Icono.png" alt="Pisos Brillantes">
+                </span>
+                <span class="sup-brand-text">
+                    <span class="sup-brand-title">Gestión y Bienestar</span>
+                    <span class="sup-brand-sub">Pisos Brillantes</span>
+                </span>
+            </a>
+
+            <div class="sup-topbar-actions">
+                <button type="button" class="gift-header-button" id="botonCumple" onclick="GB.abrirCelebracionDesdeBoton()" title="Ver celebración de cumpleaños" aria-label="Ver celebración de cumpleaños">
+                    🎁
+                </button>
+                <button type="button" class="sup-account-btn" id="btnAccountSession" onclick="GB.abrirModalCuenta()" aria-label="Mi cuenta">
+                    <span class="sup-account-avatar" id="topbarAvatar">U</span>
+                    <span class="sup-account-meta">
+                        <span class="sup-account-name" id="topbarNombre">Colaborador</span>
+                        <span class="sup-account-role" id="topbarProyecto">Proyecto</span>
+                    </span>
+                    <i class="fas fa-chevron-down sup-account-chevron"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="sup-main">
+        <div id="app-view" class="sup-hub">
+            <section id="view-cumpleanos" class="gb-module-page is-page">
+                <div class="gb-page-bar">
+                    <div class="gb-page-heading">
+                        <h1><i class="fa-solid fa-birthday-cake"></i> Cumpleañeros del Mes</h1>
+                        <p>Conoce y celebra las fechas especiales de tus compañeros de proyecto.</p>
+                    </div>
+                </div>
+
+                <div class="gb-page-card" id="birthday-list-container"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- MODAL: MI CUENTA -->
+    <div id="perfil-modal" class="gb-modal" role="dialog" aria-modal="true" aria-labelledby="tituloPerfilModal">
+        <div class="gb-modal-dialog is-narrow">
+            <div class="gb-modal-header">
+                <h2 id="tituloPerfilModal"><i class="fas fa-user-circle"></i> Mi cuenta</h2>
+                <button type="button" class="cuenta-close-btn" onclick="GB.cerrarModal('perfil-modal')" aria-label="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="gb-modal-body">
+                <div class="cuenta-profile">
+                    <div class="cuenta-profile-avatar" id="perfilFotoLg">U</div>
+                    <div class="cuenta-profile-info">
+                        <div class="cuenta-profile-name" id="perfilNombreLg">Colaborador</div>
+                        <div class="cuenta-profile-sub" id="perfilCargoLg">Proyecto</div>
+                    </div>
+                </div>
+
+                <div class="cuenta-setting-row">
+                    <div>
+                        <div class="cuenta-setting-title">
+                            <i class="fas fa-moon"></i>
+                            <span>Modo oscuro</span>
+                        </div>
+                        <div class="cuenta-setting-desc" id="gbThemeDarkDesc">Tema claro activo en todo el módulo</div>
+                    </div>
+                    <label class="cuenta-switch" aria-label="Activar o desactivar modo oscuro">
+                        <input type="checkbox" id="gbThemeDarkToggle" onchange="GB.alternarModoOscuro()">
+                        <span class="cuenta-switch-track"></span>
+                        <span class="cuenta-switch-knob"></span>
+                    </label>
+                </div>
+
+                <div class="cuenta-actions-list">
+                    <button type="button" class="cuenta-row-btn is-danger" onclick="GB.cerrarModal('perfil-modal'); GB.cerrarSesion();">
+                        <span class="cuenta-row-icon"><i class="fas fa-right-from-bracket"></i></span>
+                        <span class="cuenta-row-copy">
+                            <div class="cuenta-row-title">Cerrar sesión</div>
+                            <div class="cuenta-row-sub">Salir de tu cuenta en este dispositivo</div>
+                        </span>
+                        <i class="fas fa-chevron-right cuenta-row-chevron"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config-bienestar.js?v=4.3.0"></script>
+    <script src="js/mensajes-motivacionales.js?v=4.3.0"></script>
+    <script src="js/db-bienestar.js?v=4.3.0"></script>
+    <script src="js/bienestar-firebase.js?v=4.3.0"></script>
+    <script src="js/gestion-bienestar.js?v=4.3.0"></script>
+</body>
+</html>
