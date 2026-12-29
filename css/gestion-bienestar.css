@@ -245,6 +245,53 @@ html.modo-oscuro .sup-icon-btn:hover {
     50% { transform: scale(1.08); }
 }
 
+.sup-pwa-install-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 13px;
+    border-radius: var(--sup-radius-sm);
+    border: 1px solid var(--sup-brand);
+    background: var(--sup-brand);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.sup-pwa-install-btn:hover {
+    background: var(--sup-brand-hover, #1e40af);
+    border-color: var(--sup-brand-hover, #1e40af);
+}
+
+.sup-pwa-install-btn:active {
+    transform: translateY(1px);
+}
+
+.sup-pwa-install-btn:focus-visible {
+    outline: 2px solid var(--sup-brand);
+    outline-offset: 2px;
+}
+
+.sup-pwa-install-btn i {
+    font-size: 0.8rem;
+}
+
+@media (max-width: 440px) {
+    .sup-pwa-install-btn {
+        height: 34px;
+        padding: 0 10px;
+        font-size: 0.78rem;
+        gap: 5px;
+    }
+}
+
 .sup-account-btn {
     display: inline-flex;
     align-items: center;

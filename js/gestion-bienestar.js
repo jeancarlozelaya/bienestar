@@ -2093,6 +2093,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
         aplicarTema(global.DB_BIENESTAR.esModoOscuro());
         registrarServiceWorkerPWA();
+        actualizarBotonesInstalarPwa();
 
         const onEvidenciaChange = () => {
             if (estado.draftCtrl) estado.draftCtrl.notificarCambio();
@@ -2253,30 +2254,72 @@
         }
     }
 
+    function esModoStandalonePwa() {
+        return Boolean(
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+            window.navigator.standalone === true
+        );
+    }
+
+    function esDispositivoIOS() {
+        const ua = window.navigator.userAgent || '';
+        const isIosUa = /iphone|ipad|ipod/i.test(ua);
+        const isIpadOs = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+        return isIosUa || isIpadOs;
+    }
+
+    function actualizarBotonesInstalarPwa() {
+        const btnTop = document.getElementById('btnInstalarPwaGb');
+        const btnCuenta = document.getElementById('btnPwaInstallCuenta');
+        const yaInstalada = esModoStandalonePwa();
+        const disponible = !yaInstalada && Boolean(estado.deferredInstallPrompt || esDispositivoIOS());
+
+        if (btnTop) btnTop.style.display = disponible ? 'inline-flex' : 'none';
+        if (btnCuenta) btnCuenta.style.display = disponible ? 'flex' : 'none';
+    }
+
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         estado.deferredInstallPrompt = e;
-        const btn = document.getElementById('btnPwaInstallCuenta');
-        if (btn) btn.style.display = 'flex';
+        actualizarBotonesInstalarPwa();
     });
 
     window.addEventListener('appinstalled', () => {
         estado.deferredInstallPrompt = null;
-        const btn = document.getElementById('btnPwaInstallCuenta');
-        if (btn) btn.style.display = 'none';
+        actualizarBotonesInstalarPwa();
     });
 
-    async function instalarApp() {
-        if (!estado.deferredInstallPrompt) return;
-        const promptEvent = estado.deferredInstallPrompt;
-        estado.deferredInstallPrompt = null;
+    if (window.matchMedia) {
         try {
-            promptEvent.prompt();
-            await promptEvent.userChoice;
+            const mqStandalone = window.matchMedia('(display-mode: standalone)');
+            if (typeof mqStandalone.addEventListener === 'function') {
+                mqStandalone.addEventListener('change', actualizarBotonesInstalarPwa);
+            }
         } catch (e) {}
-        const btn = document.getElementById('btnPwaInstallCuenta');
-        if (btn) btn.style.display = 'none';
-        cerrarModal('perfil-modal');
+    }
+
+    async function instalarApp() {
+        if (estado.deferredInstallPrompt) {
+            const promptEvent = estado.deferredInstallPrompt;
+            estado.deferredInstallPrompt = null;
+            try {
+                await promptEvent.prompt();
+                await promptEvent.userChoice;
+            } catch (e) {}
+            actualizarBotonesInstalarPwa();
+            cerrarModal('perfil-modal');
+            return;
+        }
+
+        if (esDispositivoIOS() && global.Swal) {
+            cerrarModal('perfil-modal');
+            global.Swal.fire({
+                title: 'Instalar en iPhone / iPad',
+                html: '<div style="text-align:left;font-size:0.9rem;line-height:1.6;">1. Presiona el botón <strong>Compartir</strong> en la barra de Safari.<br>2. Desliza hacia abajo y selecciona <strong>Agregar a inicio</strong>.<br>3. Presiona <strong>Agregar</strong> para usar Gestión y Bienestar como app desde tu pantalla de inicio.</div>',
+                confirmButtonText: 'Entendido',
+                confirmButtonColor: BRAND_COLOR
+            });
+        }
     }
 
     global.GB = {

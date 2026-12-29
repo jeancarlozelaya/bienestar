@@ -8,6 +8,10 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1d4ed8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Bienestar">
     <title>Pisos Brillantes · Gestión y Bienestar</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="img/Icono.png" type="image/png">
@@ -16,7 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js" defer></script>
-    <link rel="stylesheet" href="css/gestion-bienestar.css?v=4.4.0">
+    <link rel="stylesheet" href="css/gestion-bienestar.css?v=4.4.1">
 </head>
 <body data-gb-page="index">
     <!-- PANTALLA DE REGALO (CUMPLEAÑOS HOY) -->
@@ -56,6 +60,10 @@
             </div>
 
             <div class="sup-topbar-actions">
+                <button type="button" class="sup-pwa-install-btn" id="btnInstalarPwaGb" onclick="GB.instalarApp()" aria-label="Instalar aplicación">
+                    <i class="fas fa-download"></i>
+                    <span>Instalar</span>
+                </button>
                 <button type="button" class="gift-header-button" id="botonCumple" onclick="GB.abrirCelebracionDesdeBoton()" title="Ver celebración de cumpleaños" aria-label="Ver celebración de cumpleaños">
                     🎁
                 </button>
@@ -317,6 +325,6 @@
     <script src="js/mensajes-motivacionales.js?v=4.3.0"></script>
     <script src="js/db-bienestar.js?v=4.3.0"></script>
     <script src="js/bienestar-firebase.js?v=4.3.0"></script>
-    <script src="js/gestion-bienestar.js?v=4.4.1"></script>
+    <script src="js/gestion-bienestar.js?v=4.4.2"></script>
 </body>
 </html>
