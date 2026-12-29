@@ -1,6 +1,6 @@
 // ==================== SERVICE WORKER · GESTIÓN Y BIENESTAR + CCG ====================
-const CACHE_NAME = 'pb-gb-ccg-v1.2.2';
-const APP_VERSION = '1.2.2';
+const CACHE_NAME = 'pb-gb-ccg-v1.2.3';
+const APP_VERSION = '1.2.3';
 
 const CORE_ASSETS = [
     './',

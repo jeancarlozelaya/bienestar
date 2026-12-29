@@ -248,48 +248,30 @@ html.modo-oscuro .sup-icon-btn:hover {
 .sup-pwa-install-btn {
     display: none;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
-    height: 38px;
-    padding: 0 13px;
+    gap: 6px;
+    padding: 7px 12px;
     border-radius: var(--sup-radius-sm);
-    border: 1px solid var(--sup-brand);
-    background: var(--sup-brand);
-    color: #ffffff;
+    border: 1px solid rgba(29, 78, 216, 0.28);
+    background: var(--sup-brand-soft);
+    color: var(--sup-brand);
     font-family: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
+    font-size: 0.78rem;
+    font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .sup-pwa-install-btn:hover {
-    background: var(--sup-brand-hover, #1e40af);
-    border-color: var(--sup-brand-hover, #1e40af);
-}
-
-.sup-pwa-install-btn:active {
-    transform: translateY(1px);
+    background: var(--sup-brand);
+    border-color: var(--sup-brand);
+    color: #ffffff;
 }
 
 .sup-pwa-install-btn:focus-visible {
     outline: 2px solid var(--sup-brand);
     outline-offset: 2px;
-}
-
-.sup-pwa-install-btn i {
-    font-size: 0.8rem;
-}
-
-@media (max-width: 440px) {
-    .sup-pwa-install-btn {
-        height: 34px;
-        padding: 0 10px;
-        font-size: 0.78rem;
-        gap: 5px;
-    }
 }
 
 .sup-account-btn {
