@@ -160,7 +160,7 @@
             modulos: [
                 {
                     titulo: 'Módulo CCG',
-                    descripcion: 'Residuos, encargadas, rutinas, primeros pasos, fallas, liberación, PEPS y llaves',
+                    descripcion: 'Accede a las herramientas y módulos operativos del proyecto',
                     href: 'ccg/index.html',
                     icono: 'fa-solid fa-building-shield',
                     tono: ''
@@ -575,27 +575,16 @@
         if (ov) ov.classList.remove('active');
     }
 
-    // ==================== TEMA OSCURO ====================
-    function aplicarTema(oscuro) {
-        document.documentElement.classList.toggle('modo-oscuro', !!oscuro);
-        document.documentElement.style.backgroundColor = oscuro ? '#0b1220' : '';
-        document.documentElement.style.colorScheme = oscuro ? 'dark' : 'light';
-        const iconEl = document.getElementById('themeToggleIcon');
-        if (iconEl) iconEl.className = oscuro ? 'fas fa-sun' : 'fas fa-moon';
-        const toggleChk = document.getElementById('gbThemeDarkToggle');
-        if (toggleChk) toggleChk.checked = !!oscuro;
-        const themeDesc = document.getElementById('gbThemeDarkDesc');
-        if (themeDesc) {
-            themeDesc.textContent = oscuro
-                ? 'Tema oscuro activo en todo el módulo'
-                : 'Tema claro activo en todo el módulo';
-        }
+    // ==================== TEMA CLARO UNIFICADO ====================
+    function aplicarTema() {
+        document.documentElement.classList.remove('modo-oscuro');
+        document.documentElement.style.backgroundColor = '';
+        document.documentElement.style.colorScheme = 'light';
+        try { localStorage.removeItem('pb_gb_priv_dark_mode_v3'); } catch (e) {}
     }
 
     function alternarModoOscuro() {
-        const next = !document.documentElement.classList.contains('modo-oscuro');
-        global.DB_BIENESTAR.guardarModoOscuro(next);
-        aplicarTema(next);
+        aplicarTema();
     }
 
     // ==================== SELECTORES CASCADA PROYECTO -> UBICACIÓN ====================

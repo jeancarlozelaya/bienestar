@@ -1,7 +1,7 @@
 /* =========================================================
    PIBRISA · MÓDULOS CCG INTEGRADOS A GESTIÓN Y BIENESTAR
-   Capa de diseño unificado (modo claro y oscuro) sobre los
-   módulos operativos de CCG preservando toda su funcionalidad.
+   Capa de diseño unificado (tema claro limpio), encabezado
+   con acciones integradas, overlay corregido y sin títulos duplicados.
    ========================================================= */
 
 /* ---------- Barra superior unificada CCG ---------- */
@@ -16,12 +16,6 @@
     width: 100% !important;
 }
 
-html.modo-oscuro .ccg-shell-topbar {
-    background: #070d19 !important;
-    border-bottom-color: rgba(148, 163, 184, 0.14) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32) !important;
-}
-
 .ccg-shell-topbar .sup-topbar-inner {
     max-width: 1120px;
     padding: 10px 16px;
@@ -32,6 +26,7 @@ html.modo-oscuro .ccg-shell-topbar {
     align-items: center;
     gap: 10px;
     min-width: 0;
+    flex: 1 1 auto;
 }
 
 .ccg-topbar-back {
@@ -59,16 +54,130 @@ html.modo-oscuro .ccg-shell-topbar {
     background: var(--sup-brand-soft, #eff6ff);
 }
 
-html.modo-oscuro .ccg-topbar-back {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(148, 163, 184, 0.16);
-    color: #e2e8f0;
+/* ---------- Botones de acción alojados a la izquierda del usuario en el encabezado ---------- */
+.ccg-topbar-page-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
-html.modo-oscuro .ccg-topbar-back:hover {
-    background: rgba(59, 130, 246, 0.16);
-    border-color: #3b82f6;
-    color: #93c5fd;
+.ccg-topbar-page-actions:empty {
+    display: none;
+}
+
+.ccg-topbar-page-actions .ccg-topbar-action-item {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Botones (sync, config, historial, limpiar, ayuda) dentro del encabezado */
+.ccg-topbar-page-actions button.ccg-topbar-action-item,
+.ccg-topbar-page-actions .header-btn,
+.ccg-topbar-page-actions .sync-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-width: 36px !important;
+    width: auto !important;
+    height: 36px !important;
+    padding: 0 10px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--sup-border, #e2e8f0) !important;
+    background: var(--sup-surface-muted, #f8fafc) !important;
+    color: var(--sup-text-secondary, #475569) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease !important;
+    overflow: visible !important;
+}
+
+.ccg-topbar-page-actions button.ccg-topbar-action-item:hover,
+.ccg-topbar-page-actions .header-btn:hover,
+.ccg-topbar-page-actions .sync-button:hover {
+    background: var(--sup-brand-soft, #eff6ff) !important;
+    border-color: var(--sup-brand, #1d4ed8) !important;
+    color: var(--sup-brand, #1d4ed8) !important;
+    transform: none !important;
+}
+
+/* Indicador de conexión (Wi-Fi online/offline) dentro del encabezado */
+.ccg-topbar-page-actions .conexion-indicator {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    font-size: 0.88rem !important;
+    border: 1px solid rgba(22, 163, 74, 0.28) !important;
+    background: #ecfdf5 !important;
+    color: #16a34a !important;
+    overflow: visible !important;
+}
+
+.ccg-topbar-page-actions .conexion-indicator.offline {
+    border-color: rgba(220, 38, 38, 0.3) !important;
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+}
+
+/* Tooltip de conexión hacia abajo para no cortarse con el borde superior */
+.ccg-topbar-page-actions .conexion-tooltip {
+    top: calc(100% + 8px) !important;
+    bottom: auto !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    white-space: nowrap !important;
+    z-index: 1050 !important;
+}
+
+/* Badges de pendientes / registros sobre botones del encabezado */
+.ccg-topbar-page-actions .notification-badge,
+.ccg-topbar-page-actions .badge-pendientes {
+    position: absolute !important;
+    top: -6px !important;
+    right: -6px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    padding: 0 5px !important;
+    border-radius: 999px !important;
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    line-height: 18px !important;
+    text-align: center !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3) !important;
+}
+
+.ccg-topbar-page-actions .badge-header {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    padding: 0 5px !important;
+    border-radius: 999px !important;
+    background: var(--sup-brand, #1d4ed8) !important;
+    color: #ffffff !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    margin-left: 2px !important;
 }
 
 /* ---------- Lock badge para módulos con contraseña ---------- */
@@ -110,96 +219,111 @@ body.ccg-integrated-page {
     min-height: 100vh;
 }
 
-/* Ocultar encabezados legados simples ("Pisos Brillantes") porque ya existe .sup-topbar */
-body.ccg-integrated-page.ccg-hide-legacy-header > .header,
-body.ccg-integrated-page.ccg-hide-legacy-header #main-content > .header,
-body.ccg-integrated-page.ccg-hide-legacy-header .pb-sticky-header {
+/* Ocultar TODOS los encabezados legados ("Pisos Brillantes") porque ya existe .sup-topbar */
+body.ccg-integrated-page > .header,
+body.ccg-integrated-page #main-content > .header,
+body.ccg-integrated-page .pb-sticky-header {
     display: none !important;
 }
 
-/* Cuando el header legado tiene botones de acción útiles (Sync, Wi-Fi, Config, Historial, Limpiar),
-   lo convertimos en una sub-barra limpia debajo del topbar unificado */
-body.ccg-integrated-page.ccg-has-action-header > .header {
-    position: sticky !important;
-    top: 59px !important;
-    z-index: 1015 !important;
-    background: var(--sup-surface-muted, #f8fafc) !important;
-    background-image: none !important;
-    color: var(--sup-text, #0f172a) !important;
-    border-bottom: 1px solid var(--sup-border, #e2e8f0) !important;
-    box-shadow: var(--sup-shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04)) !important;
-    padding: 8px 16px !important;
-    font-size: 0.9rem !important;
-    min-height: 46px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-}
-
-body.ccg-integrated-page.ccg-has-action-header > .header::after {
-    display: none !important;
-}
-
-body.ccg-integrated-page.ccg-has-action-header > .header .header-title {
-    font-size: 0.88rem !important;
-    font-weight: 700 !important;
-    color: var(--sup-text-secondary, #475569) !important;
-    letter-spacing: -0.01em !important;
-}
-
-body.ccg-integrated-page.ccg-has-action-header > .header .header-btn {
-    background: var(--sup-surface, #ffffff) !important;
-    color: var(--sup-text, #0f172a) !important;
-    border: 1px solid var(--sup-border-strong, #cbd5e1) !important;
-    border-radius: 9px !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 0.8rem !important;
-    font-weight: 600 !important;
-}
-
-body.ccg-integrated-page.ccg-has-action-header > .header .header-btn:hover {
-    border-color: var(--sup-brand, #1d4ed8) !important;
-    color: var(--sup-brand, #1d4ed8) !important;
-    background: var(--sup-brand-soft, #eff6ff) !important;
-}
-
-/* Ajuste de botones flotantes en Registro de Residuos para no tapar el topbar */
-body.ccg-page-registro-residuos .sync-button {
-    top: 72px !important;
-    right: 16px !important;
-    z-index: 1020 !important;
-}
-
-body.ccg-page-registro-residuos .conexion-indicator {
-    top: 76px !important;
-    left: 16px !important;
-    z-index: 1020 !important;
-}
-
-body.ccg-page-registro-residuos .tabs-container {
-    margin-top: 66px !important;
-}
-
-/* Ajuste de encabezados sticky en Rutinas / Desglose / Bitácoras */
-body.ccg-integrated-page .sticky-tabs-wrapper {
-    top: 60px !important;
-}
-
+/* ---------- Eliminación de títulos duplicados debajo del encabezado ---------- */
 body.ccg-integrated-page .page-title-wrap {
-    margin-top: 18px !important;
+    display: none !important;
 }
 
-body.ccg-integrated-page .page-title-wrap h1,
-body.ccg-integrated-page .form-container > h1,
-body.ccg-integrated-page .container > h1 {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.02em !important;
-    color: var(--sup-text, #0f172a) !important;
+body.ccg-hide-dup-title .form-container > h1:first-of-type,
+body.ccg-hide-dup-title #titulo-principal,
+body.ccg-hide-dup-title .container > h1:first-of-type,
+body.ccg-hide-dup-title .card-custom > .form-title:first-child,
+body.ccg-hide-dup-title #main-content > .container > .card > .card-header:first-child,
+body.ccg-hide-dup-title .form-card > .form-card-header:first-child {
+    display: none !important;
 }
 
-/* Estilizado unificado de tarjetas, formularios y botones legados */
+/* Espaciado limpio superior para el contenido debajo del topbar */
+body.ccg-integrated-page .main-container,
+body.ccg-integrated-page .tabs-container,
+body.ccg-integrated-page .container-main,
+body.ccg-integrated-page .container-custom,
+body.ccg-integrated-page .app-container {
+    margin-top: 16px !important;
+}
+
+body.ccg-integrated-page .sticky-tabs-wrapper {
+    top: 59px !important;
+}
+
+/* ---------- Pantalla de carga (#overlay) siempre centrada y legible ---------- */
+body.ccg-integrated-page #overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: rgba(15, 23, 42, 0.65) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: column !important;
+    z-index: 9999 !important;
+    padding: 20px !important;
+    text-align: center !important;
+}
+
+body.ccg-integrated-page #overlay.active,
+body.ccg-integrated-page #overlay[style*="display: block"],
+body.ccg-integrated-page #overlay[style*="display:block"] {
+    display: flex !important;
+}
+
+body.ccg-integrated-page #overlay .spinner {
+    margin: 0 auto 16px auto !important;
+}
+
+body.ccg-integrated-page #overlay #loadingMessage,
+body.ccg-integrated-page #overlay #loadingMessage h4,
+body.ccg-integrated-page #overlay #loadingMessage p,
+body.ccg-integrated-page #overlay #overlay-msg,
+body.ccg-integrated-page #overlay p {
+    color: #ffffff !important;
+    text-align: center !important;
+}
+
+body.ccg-integrated-page #overlay #loadingMessage p {
+    color: #e2e8f0 !important;
+}
+
+/* ---------- Botones flotantes de scroll (abajo a la derecha, sin chocar con el encabezado) ---------- */
+body.ccg-integrated-page #scroll-top-button {
+    top: auto !important;
+    bottom: 74px !important;
+    right: 16px !important;
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 1.05rem !important;
+    z-index: 1010 !important;
+    background-color: var(--sup-brand, #1d4ed8) !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16) !important;
+}
+
+body.ccg-integrated-page #scroll-bottom-button {
+    top: auto !important;
+    bottom: 20px !important;
+    right: 16px !important;
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 1.05rem !important;
+    z-index: 1010 !important;
+    background-color: var(--sup-brand, #1d4ed8) !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16) !important;
+}
+
+body.ccg-integrated-page #scroll-top-button:hover,
+body.ccg-integrated-page #scroll-bottom-button:hover {
+    background-color: var(--sup-brand-hover, #1e40af) !important;
+}
+
+/* ---------- Tarjetas y formularios con diseño limpio de Gestión y Bienestar ---------- */
 body.ccg-integrated-page .form-container,
 body.ccg-integrated-page .card,
 body.ccg-integrated-page .card-custom,
@@ -215,13 +339,11 @@ body.ccg-integrated-page .instrucciones-card {
     color: var(--sup-text, #0f172a);
 }
 
-body.ccg-integrated-page .card-header,
-body.ccg-integrated-page .form-card-header {
+body.ccg-integrated-page .card-header {
     border-top-left-radius: 15px !important;
     border-top-right-radius: 15px !important;
 }
 
-/* Botón primario consistente con Gestión y Bienestar (#1d4ed8) */
 body.ccg-integrated-page .btn-primary {
     background-color: var(--sup-brand, #1d4ed8) !important;
     border-color: var(--sup-brand, #1d4ed8) !important;
@@ -232,177 +354,55 @@ body.ccg-integrated-page .btn-primary:hover {
     border-color: var(--sup-brand-hover, #1e40af) !important;
 }
 
-/* ---------- MODO OSCURO COMPLETO PARA PÁGINAS LEGADAS CCG ---------- */
-html.modo-oscuro body.ccg-integrated-page {
-    background-color: #0b1220 !important;
-    color: #f1f5f9 !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page .form-container,
-html.modo-oscuro body.ccg-integrated-page .card,
-html.modo-oscuro body.ccg-integrated-page .card-custom,
-html.modo-oscuro body.ccg-integrated-page .form-card,
-html.modo-oscuro body.ccg-integrated-page .top-controls-card,
-html.modo-oscuro body.ccg-integrated-page .filters-panel,
-html.modo-oscuro body.ccg-integrated-page .favs-bar,
-html.modo-oscuro body.ccg-integrated-page .instrucciones-card,
-html.modo-oscuro body.ccg-integrated-page .question-container,
-html.modo-oscuro body.ccg-integrated-page .tabs-container,
-html.modo-oscuro body.ccg-integrated-page .tabs-header,
-html.modo-oscuro body.ccg-integrated-page .modal-content,
-html.modo-oscuro body.ccg-integrated-page .accordion-item,
-html.modo-oscuro body.ccg-integrated-page .accordion-button,
-html.modo-oscuro body.ccg-integrated-page .list-group-item,
-html.modo-oscuro body.ccg-integrated-page .kpi-card,
-html.modo-oscuro body.ccg-integrated-page .stat-card,
-html.modo-oscuro body.ccg-integrated-page .chart-card,
-html.modo-oscuro body.ccg-integrated-page .equipo-card,
-html.modo-oscuro body.ccg-integrated-page .item-card,
-html.modo-oscuro body.ccg-integrated-page .grupo-card,
-html.modo-oscuro body.ccg-integrated-page .pdf-card,
-html.modo-oscuro body.ccg-integrated-page .presentation-card,
-html.modo-oscuro body.ccg-integrated-page .result-item,
-html.modo-oscuro body.ccg-integrated-page .inventario-item,
-html.modo-oscuro body.ccg-integrated-page .requisicion-card,
-html.modo-oscuro body.ccg-integrated-page .dilucion-item,
-html.modo-oscuro body.ccg-integrated-page .sticky-tabs-wrapper,
-html.modo-oscuro body.ccg-integrated-page .routine-card,
-html.modo-oscuro body.ccg-integrated-page .bitacora-card,
-html.modo-oscuro body.ccg-integrated-page .section-card {
-    background-color: #111c2e !important;
-    border-color: #23334c !important;
-    color: #f1f5f9 !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page .card-body,
-html.modo-oscuro body.ccg-integrated-page .accordion-body,
-html.modo-oscuro body.ccg-integrated-page .modal-body,
-html.modo-oscuro body.ccg-integrated-page .modal-footer,
-html.modo-oscuro body.ccg-integrated-page .tab-content {
-    background-color: transparent !important;
-    color: #f1f5f9 !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page .bg-white,
-html.modo-oscuro body.ccg-integrated-page .bg-light {
-    background-color: #162338 !important;
-    color: #f1f5f9 !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page h1,
-html.modo-oscuro body.ccg-integrated-page h2,
-html.modo-oscuro body.ccg-integrated-page h3,
-html.modo-oscuro body.ccg-integrated-page h4,
-html.modo-oscuro body.ccg-integrated-page h5,
-html.modo-oscuro body.ccg-integrated-page label,
-html.modo-oscuro body.ccg-integrated-page .form-label,
-html.modo-oscuro body.ccg-integrated-page .form-title,
-html.modo-oscuro body.ccg-integrated-page .text-dark {
-    color: #f1f5f9 !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page .text-muted,
-html.modo-oscuro body.ccg-integrated-page .text-secondary,
-html.modo-oscuro body.ccg-integrated-page small {
-    color: #94a3b8 !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="color"]),
-html.modo-oscuro body.ccg-integrated-page select,
-html.modo-oscuro body.ccg-integrated-page textarea,
-html.modo-oscuro body.ccg-integrated-page .form-control,
-html.modo-oscuro body.ccg-integrated-page .form-select {
-    background-color: #0d1626 !important;
-    color: #f1f5f9 !important;
-    border-color: #334866 !important;
-    color-scheme: dark;
-}
-
-html.modo-oscuro body.ccg-integrated-page input::placeholder,
-html.modo-oscuro body.ccg-integrated-page textarea::placeholder {
-    color: #64748b !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page table,
-html.modo-oscuro body.ccg-integrated-page .table {
-    color: #e2e8f0 !important;
-    border-color: #23334c !important;
-    --bs-table-bg: #111c2e;
-    --bs-table-striped-bg: #162338;
-    --bs-table-hover-bg: #1c2c46;
-    --bs-table-color: #e2e8f0;
-    --bs-table-border-color: #23334c;
-}
-
-html.modo-oscuro body.ccg-integrated-page th,
-html.modo-oscuro body.ccg-integrated-page td {
-    border-color: #23334c !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page tbody tr {
-    background-color: #111c2e;
-    color: #e2e8f0;
-}
-
-html.modo-oscuro body.ccg-integrated-page tbody tr:nth-child(even) {
-    background-color: #162338;
-}
-
-html.modo-oscuro body.ccg-integrated-page.ccg-has-action-header > .header {
-    background: #0d1626 !important;
-    border-bottom-color: #23334c !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page.ccg-has-action-header > .header .header-title {
-    color: #cbd5e1 !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page.ccg-has-action-header > .header .header-btn {
-    background: #162338 !important;
-    color: #e2e8f0 !important;
-    border-color: #334866 !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page #overlay {
-    background-color: rgba(11, 18, 32, 0.88) !important;
-}
-
-html.modo-oscuro body.ccg-integrated-page #overlay h4,
-html.modo-oscuro body.ccg-integrated-page #overlay p {
-    color: #f1f5f9 !important;
-}
-
-html.modo-oscuro .swal2-popup {
-    background: #111c2e !important;
-    color: #f1f5f9 !important;
-    border: 1px solid #23334c !important;
-}
-
-html.modo-oscuro .swal2-title,
-html.modo-oscuro .swal2-html-container {
-    color: #e2e8f0 !important;
-}
-
-html.modo-oscuro .swal2-input,
-html.modo-oscuro .swal2-select,
-html.modo-oscuro .swal2-textarea {
-    background: #0d1626 !important;
-    color: #f1f5f9 !important;
-    border-color: #334866 !important;
+/* ---------- Responsivo en móvil ---------- */
+@media (max-width: 720px) {
+    .ccg-topbar-page-actions .header-btn span:not(.badge-header):not(.badge-pendientes) {
+        display: none !important;
+    }
+    .ccg-topbar-page-actions button.ccg-topbar-action-item,
+    .ccg-topbar-page-actions .header-btn,
+    .ccg-topbar-page-actions .sync-button {
+        padding: 0 8px !important;
+    }
 }
 
 @media (max-width: 640px) {
+    .ccg-shell-topbar .sup-topbar-inner {
+        padding: 8px 12px;
+        gap: 8px;
+    }
     .ccg-topbar-back span {
         display: none;
     }
     .ccg-topbar-back {
-        width: 36px;
+        width: 34px;
+        height: 34px;
         padding: 0;
+    }
+    .ccg-shell-topbar .sup-brand-mark {
+        width: 32px;
+        height: 32px;
+    }
+    .ccg-shell-topbar .sup-brand-title {
+        font-size: 0.9rem;
+    }
+    .ccg-shell-topbar .sup-brand-sub {
+        font-size: 0.68rem;
     }
     .ccg-shell-topbar .sup-account-meta {
         display: none;
     }
     .ccg-shell-topbar .sup-account-btn {
-        padding: 4px 8px 4px 5px;
+        padding: 4px 7px 4px 5px;
+    }
+    .ccg-topbar-page-actions {
+        gap: 5px;
+    }
+    .ccg-topbar-page-actions button.ccg-topbar-action-item,
+    .ccg-topbar-page-actions .header-btn,
+    .ccg-topbar-page-actions .sync-button,
+    .ccg-topbar-page-actions .conexion-indicator {
+        min-width: 34px !important;
+        height: 34px !important;
     }
 }

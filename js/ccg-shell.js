@@ -1,6 +1,7 @@
 // ==================== PIBRISA · SHELL UNIFICADO PARA MÓDULOS CCG ====================
 // Conecta todos los módulos CCG al inicio de sesión de Gestión y Bienestar,
-// provee navegación coherente, modo oscuro, control de acceso por contraseña y soporte PWA.
+// provee navegación coherente, aloja botones de acción en el encabezado,
+// controla contraseñas de módulos restringidos y soporta PWA offline.
 (function (global) {
     'use strict';
 
@@ -79,7 +80,6 @@
         return /\bccg\b/.test(txt) || txt.includes('centro civico');
     }
 
-    // Puente de compatibilidad para los módulos CCG que anteriormente leían PibrisaAuthDB / login.html
     function getLegacyAuthSession() {
         const s = getSession();
         if (!isValidSession(s)) return null;
@@ -123,7 +123,6 @@
         if (!cfg) return true;
         if (isUnlocked(guardId)) return true;
 
-        // Esperar brevemente si SweetAlert2 aún está cargando (defer)
         let tries = 0;
         while (typeof global.Swal === 'undefined' && tries < 40) {
             await new Promise((r) => setTimeout(r, 50));
@@ -165,7 +164,6 @@
             }
         }
 
-        // Fallback minimalista si no hay SweetAlert2 cargado
         const val = global.prompt(`${cfg.title}\n${cfg.subtitle}`);
         if (val !== null && String(val).trim() === cfg.password) {
             markUnlocked(guardId);
@@ -181,38 +179,16 @@
         }
     }
 
-    function aplicarTema(oscuro) {
-        document.documentElement.classList.toggle('modo-oscuro', !!oscuro);
-        document.documentElement.style.backgroundColor = oscuro ? '#0b1220' : '';
-        document.documentElement.style.colorScheme = oscuro ? 'dark' : 'light';
-        const toggleChk = document.getElementById('ccgThemeDarkToggle');
-        if (toggleChk) toggleChk.checked = !!oscuro;
-        const themeDesc = document.getElementById('ccgThemeDarkDesc');
-        if (themeDesc) {
-            themeDesc.textContent = oscuro
-                ? 'Tema oscuro activo en todo el portal'
-                : 'Tema claro activo en todo el portal';
-        }
-        const iconEl = document.getElementById('ccgThemeIcon');
-        if (iconEl) iconEl.className = oscuro ? 'fas fa-sun' : 'fas fa-moon';
-    }
-
-    function alternarModoOscuro() {
-        const next = !document.documentElement.classList.contains('modo-oscuro');
-        try {
-            if (global.DB_BIENESTAR && typeof global.DB_BIENESTAR.guardarModoOscuro === 'function') {
-                global.DB_BIENESTAR.guardarModoOscuro(next);
-            } else {
-                localStorage.setItem('pb_gb_priv_dark_mode_v3', next ? '1' : '0');
-            }
-        } catch (e) {}
-        aplicarTema(next);
+    function asegurarTemaClaro() {
+        document.documentElement.classList.remove('modo-oscuro');
+        document.documentElement.style.backgroundColor = '';
+        document.documentElement.style.colorScheme = 'light';
+        try { localStorage.removeItem('pb_gb_priv_dark_mode_v3'); } catch (e) {}
     }
 
     function abrirModalCuenta() {
         const modal = document.getElementById('perfil-modal');
         if (modal) modal.classList.add('active');
-        aplicarTema(document.documentElement.classList.contains('modo-oscuro'));
     }
 
     function cerrarModalCuenta() {
@@ -248,6 +224,29 @@
         } else {
             ejecutarSalida();
         }
+    }
+
+    function moverAccionesAlEncabezado() {
+        const body = document.body;
+        const slot = document.getElementById('ccgTopbarPageActions');
+        if (!body || !slot) return;
+
+        const selector = body.getAttribute('data-ccg-move-actions');
+        if (!selector) return;
+
+        const nodes = [];
+        selector.split(',').forEach((sel) => {
+            const trimmed = sel.trim();
+            if (!trimmed) return;
+            document.querySelectorAll(trimmed).forEach((el) => {
+                if (!nodes.includes(el)) nodes.push(el);
+            });
+        });
+
+        nodes.forEach((el) => {
+            el.classList.add('ccg-topbar-action-item');
+            slot.appendChild(el);
+        });
     }
 
     function inyectarShell(sesion) {
@@ -290,9 +289,7 @@
                     </a>
                 </div>
                 <div class="sup-topbar-actions">
-                    <button type="button" class="sup-icon-btn" onclick="CCG_SHELL.alternarModoOscuro()" title="Cambiar apariencia" aria-label="Cambiar apariencia">
-                        <i class="fas fa-moon" id="ccgThemeIcon"></i>
-                    </button>
+                    <div class="ccg-topbar-page-actions" id="ccgTopbarPageActions"></div>
                     <button type="button" class="sup-account-btn" onclick="CCG_SHELL.abrirModalCuenta()" aria-label="Mi cuenta">
                         <span class="sup-account-avatar">${avHtml}</span>
                         <span class="sup-account-meta">
@@ -305,6 +302,8 @@
             </div>
         `;
         body.insertBefore(headerEl, body.firstChild);
+
+        moverAccionesAlEncabezado();
 
         if (!document.getElementById('perfil-modal')) {
             const modalEl = document.createElement('div');
@@ -327,21 +326,6 @@
                                 <div class="cuenta-profile-name">${esc(nombreCompleto)}</div>
                                 <div class="cuenta-profile-sub">${esc(perfilTxt)}</div>
                             </div>
-                        </div>
-
-                        <div class="cuenta-setting-row">
-                            <div>
-                                <div class="cuenta-setting-title">
-                                    <i class="fas fa-moon"></i>
-                                    <span>Modo oscuro</span>
-                                </div>
-                                <div class="cuenta-setting-desc" id="ccgThemeDarkDesc">Tema claro activo en todo el portal</div>
-                            </div>
-                            <label class="cuenta-switch" aria-label="Activar o desactivar modo oscuro">
-                                <input type="checkbox" id="ccgThemeDarkToggle" onchange="CCG_SHELL.alternarModoOscuro()">
-                                <span class="cuenta-switch-track"></span>
-                                <span class="cuenta-switch-knob"></span>
-                            </label>
                         </div>
 
                         <div class="cuenta-actions-list">
@@ -371,10 +355,7 @@
             body.appendChild(modalEl);
         }
 
-        const esOscuro = (global.DB_BIENESTAR && typeof global.DB_BIENESTAR.esModoOscuro === 'function')
-            ? global.DB_BIENESTAR.esModoOscuro()
-            : localStorage.getItem('pb_gb_priv_dark_mode_v3') === '1';
-        aplicarTema(esOscuro);
+        asegurarTemaClaro();
     }
 
     function actualizarBadgesBloqueo() {
@@ -388,7 +369,8 @@
         });
     }
 
-    // Guardia síncrono inmediato antes de pintar el cuerpo
+    // Guardia síncrono inmediato
+    asegurarTemaClaro();
     const sesionInicial = getSession();
     if (!isValidSession(sesionInicial)) {
         window.location.replace('../index.html');
@@ -436,7 +418,6 @@
         isUnlocked,
         openProtected,
         promptPassword,
-        alternarModoOscuro,
         abrirModalCuenta,
         cerrarModalCuenta,
         cerrarSesion

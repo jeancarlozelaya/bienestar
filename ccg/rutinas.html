@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <script>(function(){try{if(localStorage.getItem('pb_gb_priv_dark_mode_v3')==='1'){var d=document.documentElement;d.classList.add('modo-oscuro');d.style.backgroundColor='#0b1220';d.style.colorScheme='dark';}}catch(e){}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1d4ed8">
     <title>Revisión &amp; Rutinas · CCG</title>
@@ -13,45 +12,41 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
     <link rel="stylesheet" href="../css/gestion-bienestar.css?v=4.3.0">
-    <link rel="stylesheet" href="../css/ccg-theme.css?v=1.0.0">
+    <link rel="stylesheet" href="../css/ccg-theme.css?v=1.1.0">
 </head>
 <body data-ccg-title="Revisión & Rutinas" data-ccg-subtitle="Módulo CCG" data-ccg-back="index.html" data-ccg-back-label="CCG">
     <main class="sup-main">
         <div class="gb-module-page is-page">
-            <div class="gb-page-bar">
-                <div class="gb-page-heading">
-                    <h1><i class="fa-solid fa-clipboard-list"></i> Revisión &amp; Rutinas</h1>
-                    <p>Consulta el desglose detallado y los horarios de limpieza por edificio y nivel.</p>
+            <div>
+                <div class="sup-section-label">Módulos disponibles</div>
+                <div class="sup-modules-grid">
+                    <a class="sup-module-card" href="desglose-rutinas.html">
+                        <span class="sup-module-icon tone-teal">
+                            <i class="fa-solid fa-list-ol"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">Desglose de Rutinas</span>
+                            <span class="sup-module-desc">Detalle de áreas, actividades y rutas favoritas</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </a>
+
+                    <a class="sup-module-card" href="rutinas-limpieza.html">
+                        <span class="sup-module-icon">
+                            <i class="fa-solid fa-broom"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">Rutinas de Limpieza</span>
+                            <span class="sup-module-desc">Horarios y programación de rutinas por edificio</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </a>
                 </div>
-            </div>
-
-            <div class="sup-modules-grid">
-                <a class="sup-module-card" href="desglose-rutinas.html">
-                    <span class="sup-module-icon tone-teal">
-                        <i class="fa-solid fa-list-ol"></i>
-                    </span>
-                    <span class="sup-module-body">
-                        <span class="sup-module-title">Desglose de Rutinas</span>
-                        <span class="sup-module-desc">Detalle de áreas, actividades y rutas favoritas (offline)</span>
-                    </span>
-                    <i class="fas fa-chevron-right sup-module-arrow"></i>
-                </a>
-
-                <a class="sup-module-card" href="rutinas-limpieza.html">
-                    <span class="sup-module-icon">
-                        <i class="fa-solid fa-broom"></i>
-                    </span>
-                    <span class="sup-module-body">
-                        <span class="sup-module-title">Rutinas de Limpieza</span>
-                        <span class="sup-module-desc">Horarios y programación de rutinas por edificio (offline)</span>
-                    </span>
-                    <i class="fas fa-chevron-right sup-module-arrow"></i>
-                </a>
             </div>
         </div>
     </main>
 
     <script src="../js/db-bienestar.js?v=4.3.0"></script>
-    <script src="../js/ccg-shell.js?v=1.0.0"></script>
+    <script src="../js/ccg-shell.js?v=1.1.0"></script>
 </body>
 </html>

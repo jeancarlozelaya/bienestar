@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <script>(function(){try{if(localStorage.getItem('pb_gb_priv_dark_mode_v3')==='1'){var d=document.documentElement;d.classList.add('modo-oscuro');d.style.backgroundColor='#0b1220';d.style.colorScheme='dark';}}catch(e){}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1d4ed8">
     <title>Módulo CCG · Pisos Brillantes</title>
@@ -13,20 +12,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
     <link rel="stylesheet" href="../css/gestion-bienestar.css?v=4.3.0">
-    <link rel="stylesheet" href="../css/ccg-theme.css?v=1.0.0">
+    <link rel="stylesheet" href="../css/ccg-theme.css?v=1.1.0">
 </head>
-<body data-ccg-title="Módulo CCG" data-ccg-subtitle="Servicios del proyecto · CCG" data-ccg-back="../index.html" data-ccg-back-label="Inicio">
+<body data-ccg-title="Módulo CCG" data-ccg-subtitle="Servicios del proyecto" data-ccg-back="../index.html" data-ccg-back-label="Inicio">
     <main class="sup-main">
         <div class="gb-module-page is-page">
-            <div class="gb-page-bar">
-                <div class="gb-page-heading">
-                    <h1><i class="fa-solid fa-building-shield"></i> Servicios del Proyecto · CCG</h1>
-                    <p>Selecciona el submódulo operativo que necesitas utilizar.</p>
-                </div>
-            </div>
-
             <div>
-                <div class="sup-section-label">Submódulos CCG</div>
+                <div class="sup-section-label">Submódulos disponibles</div>
                 <div class="sup-modules-grid">
                     <button type="button" class="sup-module-card" onclick="CCG_SHELL.openProtected('residuos', 'residuos.html')">
                         <span class="sup-module-icon tone-green">
@@ -37,7 +29,7 @@
                                 Gestión de Residuos
                                 <span class="ccg-lock-tag" data-ccg-lock-badge="residuos"><i class="fas fa-lock"></i> Clave</span>
                             </span>
-                            <span class="sup-module-desc">Registro de residuos y trazabilidad &amp; volumen</span>
+                            <span class="sup-module-desc">Control y trazabilidad de residuos del proyecto</span>
                         </span>
                         <i class="fas fa-chevron-right sup-module-arrow"></i>
                     </button>
@@ -51,7 +43,7 @@
                                 Gestión de Encargadas
                                 <span class="ccg-lock-tag" data-ccg-lock-badge="encargadas"><i class="fas fa-lock"></i> Clave</span>
                             </span>
-                            <span class="sup-module-desc">Requisiciones, equipos, inventario, bitácoras y soluciones químicas</span>
+                            <span class="sup-module-desc">Herramientas y controles operativos para encargadas</span>
                         </span>
                         <i class="fas fa-chevron-right sup-module-arrow"></i>
                     </button>
@@ -62,7 +54,7 @@
                         </span>
                         <span class="sup-module-body">
                             <span class="sup-module-title">Revisión &amp; Rutinas</span>
-                            <span class="sup-module-desc">Desglose de rutinas y horarios de rutinas de limpieza</span>
+                            <span class="sup-module-desc">Consulta de rutinas y horarios de limpieza</span>
                         </span>
                         <i class="fas fa-chevron-right sup-module-arrow"></i>
                     </a>
@@ -73,7 +65,7 @@
                         </span>
                         <span class="sup-module-body">
                             <span class="sup-module-title">Primeros Pasos</span>
-                            <span class="sup-module-desc">Actualización de datos, grupos de WhatsApp y material de apoyo</span>
+                            <span class="sup-module-desc">Información general, grupos y material de apoyo</span>
                         </span>
                         <i class="fas fa-chevron-right sup-module-arrow"></i>
                     </a>
@@ -84,7 +76,7 @@
                         </span>
                         <span class="sup-module-body">
                             <span class="sup-module-title">Reporte de Fallas en Equipos</span>
-                            <span class="sup-module-desc">Reporta averías en equipos con soporte sin conexión</span>
+                            <span class="sup-module-desc">Reporta averías detectadas en equipos</span>
                         </span>
                         <i class="fas fa-chevron-right sup-module-arrow"></i>
                     </a>
@@ -127,6 +119,6 @@
     </main>
 
     <script src="../js/db-bienestar.js?v=4.3.0"></script>
-    <script src="../js/ccg-shell.js?v=1.0.0"></script>
+    <script src="../js/ccg-shell.js?v=1.1.0"></script>
 </body>
 </html>
