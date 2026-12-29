@@ -2569,3 +2569,20 @@ html.modo-oscuro .star-rating input:checked + label {
         font-size: 25px;
     }
 }
+
+/* ==================== TARJETA DESTACADA DE SERVICIOS DEL PROYECTO ==================== */
+#hub-project-services {
+    margin-bottom: 4px;
+}
+
+.sup-module-card-featured {
+    grid-column: 1 / -1;
+    border-color: rgba(29, 78, 216, 0.28);
+    background: linear-gradient(135deg, var(--sup-surface) 0%, var(--sup-brand-soft) 100%);
+}
+
+html.modo-oscuro .sup-module-card-featured {
+    border-color: rgba(59, 130, 246, 0.34);
+    background: linear-gradient(135deg, var(--sup-surface) 0%, rgba(59, 130, 246, 0.14) 100%);
+}
+

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){try{if(localStorage.getItem('pb_gb_priv_dark_mode_v3')==='1'){var d=document.documentElement;d.classList.add('modo-oscuro');d.style.backgroundColor='#0b1220';d.style.colorScheme='dark';}}catch(e){}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1d4ed8">
+    <title>Módulo CCG · Pisos Brillantes</title>
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../img/Icono.png" type="image/png">
+    <link rel="apple-touch-icon" href="../img/pwa/icon-192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
+    <link rel="stylesheet" href="../css/gestion-bienestar.css?v=4.3.0">
+    <link rel="stylesheet" href="../css/ccg-theme.css?v=1.0.0">
+</head>
+<body data-ccg-title="Módulo CCG" data-ccg-subtitle="Servicios del proyecto · CCG" data-ccg-back="../index.html" data-ccg-back-label="Inicio">
+    <main class="sup-main">
+        <div class="gb-module-page is-page">
+            <div class="gb-page-bar">
+                <div class="gb-page-heading">
+                    <h1><i class="fa-solid fa-building-shield"></i> Servicios del Proyecto · CCG</h1>
+                    <p>Selecciona el submódulo operativo que necesitas utilizar.</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="sup-section-label">Submódulos CCG</div>
+                <div class="sup-modules-grid">
+                    <button type="button" class="sup-module-card" onclick="CCG_SHELL.openProtected('residuos', 'residuos.html')">
+                        <span class="sup-module-icon tone-green">
+                            <i class="fa-solid fa-recycle"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">
+                                Gestión de Residuos
+                                <span class="ccg-lock-tag" data-ccg-lock-badge="residuos"><i class="fas fa-lock"></i> Clave</span>
+                            </span>
+                            <span class="sup-module-desc">Registro de residuos y trazabilidad &amp; volumen</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </button>
+
+                    <button type="button" class="sup-module-card" onclick="CCG_SHELL.openProtected('encargadas', 'encargadas.html')">
+                        <span class="sup-module-icon tone-amber">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">
+                                Gestión de Encargadas
+                                <span class="ccg-lock-tag" data-ccg-lock-badge="encargadas"><i class="fas fa-lock"></i> Clave</span>
+                            </span>
+                            <span class="sup-module-desc">Requisiciones, equipos, inventario, bitácoras y soluciones químicas</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </button>
+
+                    <a class="sup-module-card" href="rutinas.html">
+                        <span class="sup-module-icon tone-teal">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">Revisión &amp; Rutinas</span>
+                            <span class="sup-module-desc">Desglose de rutinas y horarios de rutinas de limpieza</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </a>
+
+                    <a class="sup-module-card" href="primeros-pasos.html">
+                        <span class="sup-module-icon tone-indigo">
+                            <i class="fa-solid fa-compass"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">Primeros Pasos</span>
+                            <span class="sup-module-desc">Actualización de datos, grupos de WhatsApp y material de apoyo</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </a>
+
+                    <a class="sup-module-card" href="reporte-fallas.html">
+                        <span class="sup-module-icon tone-rose">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">Reporte de Fallas en Equipos</span>
+                            <span class="sup-module-desc">Reporta averías en equipos con soporte sin conexión</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </a>
+
+                    <a class="sup-module-card" href="liberacion-responsabilidad.html">
+                        <span class="sup-module-icon">
+                            <i class="fa-solid fa-file-shield"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">Liberación de Responsabilidad</span>
+                            <span class="sup-module-desc">Genera y descarga hojas de liberación en PDF</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </a>
+
+                    <a class="sup-module-card" href="peps-insumos.html">
+                        <span class="sup-module-icon tone-teal">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">Control de PEPS de Insumos</span>
+                            <span class="sup-module-desc">Registro y control de rotación PEPS por turno</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </a>
+
+                    <a class="sup-module-card" href="control-llaves.html">
+                        <span class="sup-module-icon tone-amber">
+                            <i class="fa-solid fa-key"></i>
+                        </span>
+                        <span class="sup-module-body">
+                            <span class="sup-module-title">Control de Llaves</span>
+                            <span class="sup-module-desc">Registro de entrega, recepción y manejo de llaves</span>
+                        </span>
+                        <i class="fas fa-chevron-right sup-module-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/db-bienestar.js?v=4.3.0"></script>
+    <script src="../js/ccg-shell.js?v=1.0.0"></script>
+</body>
+</html>

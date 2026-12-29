@@ -195,6 +195,11 @@
                     <div class="sup-date-line" id="hubFechaActual"></div>
                 </div>
 
+                <div id="hub-project-services" style="display:none;">
+                    <div class="sup-section-label" id="hubProjectServicesLabel">Servicios del proyecto</div>
+                    <div class="sup-modules-grid" id="hubProjectServicesGrid"></div>
+                </div>
+
                 <div>
                     <div class="sup-section-label">Servicios del colaborador</div>
                     <div class="sup-modules-grid">
@@ -304,6 +309,15 @@
                 </div>
 
                 <div class="cuenta-actions-list">
+                    <button type="button" class="cuenta-row-btn" id="btnPwaInstallCuenta" style="display:none;" onclick="GB.instalarApp()">
+                        <span class="cuenta-row-icon"><i class="fas fa-download"></i></span>
+                        <span class="cuenta-row-copy">
+                            <div class="cuenta-row-title">Instalar aplicación</div>
+                            <div class="cuenta-row-sub">Acceso rápido y soporte sin conexión</div>
+                        </span>
+                        <i class="fas fa-chevron-right cuenta-row-chevron"></i>
+                    </button>
+
                     <button type="button" class="cuenta-row-btn is-danger" onclick="GB.cerrarModal('perfil-modal'); GB.cerrarSesion();">
                         <span class="cuenta-row-icon"><i class="fas fa-right-from-bracket"></i></span>
                         <span class="cuenta-row-copy">

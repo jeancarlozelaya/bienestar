@@ -133,8 +133,79 @@
         cumpleHoy: [],
         confettiInterval: null,
         fireworksInterval: null,
+        birthdayAudio: null,
+        deferredInstallPrompt: null,
         draftCtrl: null
     };
+
+    // ==================== MÓDULOS POR PROYECTO (EXTENSIBLE) ====================
+    function normalizarTextoProyecto(perfil) {
+        if (!perfil) return '';
+        return [perfil.proyecto, perfil.ubicacion, perfil.id, perfil.nombre]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    const PROYECTO_MODULOS_CATALOGO = [
+        {
+            id: 'ccg',
+            match: (perfil) => {
+                const txt = normalizarTextoProyecto(perfil);
+                return /\bccg\b/.test(txt) || txt.includes('centro civico');
+            },
+            labelSeccion: 'Servicios del proyecto · CCG',
+            modulos: [
+                {
+                    titulo: 'Módulo CCG',
+                    descripcion: 'Residuos, encargadas, rutinas, primeros pasos, fallas, liberación, PEPS y llaves',
+                    href: 'ccg/index.html',
+                    icono: 'fa-solid fa-building-shield',
+                    tono: ''
+                }
+            ]
+        }
+    ];
+
+    function obtenerConfigModulosProyecto(perfil) {
+        if (!perfil) return null;
+        return PROYECTO_MODULOS_CATALOGO.find((cfg) => {
+            try { return cfg.match(perfil); } catch (e) { return false; }
+        }) || null;
+    }
+
+    function renderServiciosDelProyecto() {
+        const wrap = document.getElementById('hub-project-services');
+        const labelEl = document.getElementById('hubProjectServicesLabel');
+        const gridEl = document.getElementById('hubProjectServicesGrid');
+        if (!wrap || !gridEl) return;
+
+        const perfil = estado.sesion && estado.sesion.perfil;
+        const cfg = obtenerConfigModulosProyecto(perfil);
+
+        if (!cfg || !Array.isArray(cfg.modulos) || !cfg.modulos.length) {
+            wrap.style.display = 'none';
+            gridEl.innerHTML = '';
+            return;
+        }
+
+        if (labelEl) labelEl.textContent = cfg.labelSeccion || 'Servicios del proyecto';
+        gridEl.innerHTML = cfg.modulos.map((m) => `
+            <a class="sup-module-card sup-module-card-featured" href="${esc(m.href)}">
+                <span class="sup-module-icon${m.tono ? ' ' + esc(m.tono) : ''}">
+                    <i class="${esc(m.icono)}"></i>
+                </span>
+                <span class="sup-module-body">
+                    <span class="sup-module-title">${esc(m.titulo)}</span>
+                    <span class="sup-module-desc">${esc(m.descripcion)}</span>
+                </span>
+                <i class="fas fa-chevron-right sup-module-arrow"></i>
+            </a>
+        `).join('');
+        wrap.style.display = 'block';
+    }
 
     const evidencias = {};
 
@@ -1053,6 +1124,7 @@
             greetSub.textContent = msgDia;
         }
         if (fechaEl) fechaEl.textContent = fechaActualLegible();
+        renderServiciosDelProyecto();
     }
 
     function cerrarSesion() {
@@ -1213,9 +1285,15 @@
     function detenerCelebracion() {
         if (estado.confettiInterval) { clearInterval(estado.confettiInterval); estado.confettiInterval = null; }
         if (estado.fireworksInterval) { clearInterval(estado.fireworksInterval); estado.fireworksInterval = null; }
+        if (estado.birthdayAudio) {
+            try {
+                estado.birthdayAudio.pause();
+                estado.birthdayAudio.currentTime = 0;
+            } catch (e) {}
+        }
     }
 
-    function reproducirFanfarria() {
+    function reproducirFanfarriaSintetica() {
         try {
             const Ctx = global.AudioContext || global.webkitAudioContext;
             if (!Ctx) return;
@@ -1237,6 +1315,22 @@
                 t += durs[i] + 0.03;
             });
         } catch (e) {}
+    }
+
+    function reproducirFanfarria() {
+        try {
+            if (!estado.birthdayAudio) {
+                estado.birthdayAudio = new Audio('cumplea%C3%B1os.mp3');
+                estado.birthdayAudio.preload = 'auto';
+            }
+            estado.birthdayAudio.currentTime = 0;
+            const playPromise = estado.birthdayAudio.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => reproducirFanfarriaSintetica());
+            }
+        } catch (e) {
+            reproducirFanfarriaSintetica();
+        }
     }
 
     // ==================== CUMPLEAÑEROS DEL MES (NUEVO DISEÑO LIMPIO) ====================
@@ -1977,6 +2071,7 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
         aplicarTema(global.DB_BIENESTAR.esModoOscuro());
+        registrarServiceWorkerPWA();
 
         const onEvidenciaChange = () => {
             if (estado.draftCtrl) estado.draftCtrl.notificarCambio();
@@ -2116,6 +2211,38 @@
         }
     });
 
+    function registrarServiceWorkerPWA() {
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        estado.deferredInstallPrompt = e;
+        const btn = document.getElementById('btnPwaInstallCuenta');
+        if (btn) btn.style.display = 'flex';
+    });
+
+    window.addEventListener('appinstalled', () => {
+        estado.deferredInstallPrompt = null;
+        const btn = document.getElementById('btnPwaInstallCuenta');
+        if (btn) btn.style.display = 'none';
+    });
+
+    async function instalarApp() {
+        if (!estado.deferredInstallPrompt) return;
+        const promptEvent = estado.deferredInstallPrompt;
+        estado.deferredInstallPrompt = null;
+        try {
+            promptEvent.prompt();
+            await promptEvent.userChoice;
+        } catch (e) {}
+        const btn = document.getElementById('btnPwaInstallCuenta');
+        if (btn) btn.style.display = 'none';
+        cerrarModal('perfil-modal');
+    }
+
     global.GB = {
         alternarModoOscuro,
         togglePwd,
@@ -2133,6 +2260,7 @@
         abrirCelebracionDesdeBoton,
         cerrarModalCelebracion,
         abrirVisorFoto,
-        cerrarVisorFoto
+        cerrarVisorFoto,
+        instalarApp
     };
 })(window);

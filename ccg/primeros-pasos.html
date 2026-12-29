@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){try{if(localStorage.getItem('pb_gb_priv_dark_mode_v3')==='1'){var d=document.documentElement;d.classList.add('modo-oscuro');d.style.backgroundColor='#0b1220';d.style.colorScheme='dark';}}catch(e){}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1d4ed8">
+    <title>Primeros Pasos · CCG</title>
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../img/Icono.png" type="image/png">
+    <link rel="apple-touch-icon" href="../img/pwa/icon-192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
+    <link rel="stylesheet" href="../css/gestion-bienestar.css?v=4.3.0">
+    <link rel="stylesheet" href="../css/ccg-theme.css?v=1.0.0">
+</head>
+<body data-ccg-title="Primeros Pasos" data-ccg-subtitle="Módulo CCG" data-ccg-back="index.html" data-ccg-back-label="CCG">
+    <main class="sup-main">
+        <div class="gb-module-page is-page">
+            <div class="gb-page-bar">
+                <div class="gb-page-heading">
+                    <h1><i class="fa-solid fa-compass"></i> Primeros Pasos</h1>
+                    <p>Mantén tu información al día, únete a los grupos oficiales y consulta el material de apoyo.</p>
+                </div>
+            </div>
+
+            <div class="sup-modules-grid">
+                <a class="sup-module-card" href="actualizacion-datos.html">
+                    <span class="sup-module-icon">
+                        <i class="fa-solid fa-user-pen"></i>
+                    </span>
+                    <span class="sup-module-body">
+                        <span class="sup-module-title">Actualización de Datos</span>
+                        <span class="sup-module-desc">Actualiza tu teléfono, fecha de nacimiento y contacto de emergencia</span>
+                    </span>
+                    <i class="fas fa-chevron-right sup-module-arrow"></i>
+                </a>
+
+                <a class="sup-module-card" href="grupos-whatsapp.html">
+                    <span class="sup-module-icon tone-green">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </span>
+                    <span class="sup-module-body">
+                        <span class="sup-module-title">Grupos de WhatsApp</span>
+                        <span class="sup-module-desc">Enlaces directos a los grupos obligatorios y de área</span>
+                    </span>
+                    <i class="fas fa-chevron-right sup-module-arrow"></i>
+                </a>
+
+                <a class="sup-module-card" href="material-apoyo.html">
+                    <span class="sup-module-icon tone-indigo">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    <span class="sup-module-body">
+                        <span class="sup-module-title">Material de Apoyo</span>
+                        <span class="sup-module-desc">Presentaciones, guías y documentos informativos del proyecto</span>
+                    </span>
+                    <i class="fas fa-chevron-right sup-module-arrow"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/db-bienestar.js?v=4.3.0"></script>
+    <script src="../js/ccg-shell.js?v=1.0.0"></script>
+</body>
+</html>
