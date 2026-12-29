@@ -2586,3 +2586,17 @@ html.modo-oscuro .sup-module-card-featured {
     background: linear-gradient(135deg, var(--sup-surface) 0%, rgba(59, 130, 246, 0.14) 100%);
 }
 
+/* ==================== ANTI-PARPADEO DE SESIÓN ACTIVA ==================== */
+html.gb-has-session #login-view {
+    display: none !important;
+}
+
+html.gb-has-session #app-view {
+    display: flex !important;
+}
+
+html.gb-has-session #btnAccountSession {
+    display: inline-flex !important;
+}
+
+

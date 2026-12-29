@@ -1,8 +1,39 @@
 /* =========================================================
    PIBRISA · MÓDULOS CCG INTEGRADOS A GESTIÓN Y BIENESTAR
-   Capa de diseño unificado (tema claro limpio), encabezado
-   con acciones integradas, overlay corregido y sin títulos duplicados.
+   Sistema visual unificado (tema claro plano, paleta #1d4ed8 /
+   slate, tipografía Plus Jakarta Sans, encabezado con acciones
+   integradas y diseño coherente en los 18 módulos CCG).
    ========================================================= */
+
+/* ---------- Armonización global de variables CSS legadas ---------- */
+body.ccg-integrated-page {
+    --primary-color: #0f172a !important;
+    --dark-color: #1e293b !important;
+    --secondary-color: #1d4ed8 !important;
+    --primary: #1d4ed8 !important;
+    --primary-dark: #1e40af !important;
+    --accent-color: #dc2626 !important;
+    --success-color: #16a34a !important;
+    --warning-color: #d97706 !important;
+    --info-color: #4f46e5 !important;
+    --light-color: #f8fafc !important;
+    --light-bg: #f4f6fa !important;
+    --text-color: #0f172a !important;
+    --border-color: #e2e8f0 !important;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06) !important;
+    --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.09) !important;
+    --border-radius: 14px !important;
+
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background: var(--sup-bg, #f4f6fa) !important;
+    background-image: none !important;
+    color: var(--sup-text, #0f172a) !important;
+    padding-top: 0 !important;
+    margin: 0 !important;
+    min-height: 100vh;
+}
 
 /* ---------- Barra superior unificada CCG ---------- */
 .ccg-shell-topbar {
@@ -56,17 +87,25 @@
 
 /* ---------- Botones de acción alojados a la izquierda del usuario en el encabezado ---------- */
 .ccg-topbar-page-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
 }
 
 .ccg-topbar-page-actions:empty {
-    display: none;
+    display: none !important;
 }
 
-.ccg-topbar-page-actions .ccg-topbar-action-item {
+/* Regla estricta sobre TODOS los hijos directos (aunque el JS sobrescriba className) */
+.ccg-topbar-page-actions > *,
+.ccg-topbar-page-actions .ccg-topbar-action-item,
+.ccg-topbar-page-actions #conexion-indicator,
+.ccg-topbar-page-actions .conexion-indicator,
+.ccg-topbar-page-actions #sync-button,
+.ccg-topbar-page-actions .sync-button,
+.ccg-topbar-page-actions #btn-sync,
+.ccg-topbar-page-actions #btn-config {
     position: relative !important;
     top: auto !important;
     right: auto !important;
@@ -76,11 +115,13 @@
     margin: 0 !important;
     flex-shrink: 0 !important;
     box-shadow: none !important;
+    z-index: 2 !important;
 }
 
-/* Botones (sync, config, historial, limpiar, ayuda) dentro del encabezado */
-.ccg-topbar-page-actions button.ccg-topbar-action-item,
+/* Botones (sync, config, registros, limpiar, ayuda) dentro del encabezado */
+.ccg-topbar-page-actions > button,
 .ccg-topbar-page-actions .header-btn,
+.ccg-topbar-page-actions #sync-button,
 .ccg-topbar-page-actions .sync-button {
     display: inline-flex !important;
     align-items: center !important;
@@ -95,16 +136,18 @@
     background: var(--sup-surface-muted, #f8fafc) !important;
     color: var(--sup-text-secondary, #475569) !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 0.82rem !important;
+    font-size: 0.86rem !important;
     font-weight: 600 !important;
     line-height: 1 !important;
     cursor: pointer !important;
     transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease !important;
     overflow: visible !important;
+    animation: none !important;
 }
 
-.ccg-topbar-page-actions button.ccg-topbar-action-item:hover,
+.ccg-topbar-page-actions > button:hover,
 .ccg-topbar-page-actions .header-btn:hover,
+.ccg-topbar-page-actions #sync-button:hover,
 .ccg-topbar-page-actions .sync-button:hover {
     background: var(--sup-brand-soft, #eff6ff) !important;
     border-color: var(--sup-brand, #1d4ed8) !important;
@@ -112,13 +155,28 @@
     transform: none !important;
 }
 
-/* Indicador de conexión (Wi-Fi online/offline) dentro del encabezado */
+.ccg-topbar-page-actions #sync-button.syncing,
+.ccg-topbar-page-actions .sync-button.syncing {
+    background: var(--sup-brand-soft, #eff6ff) !important;
+    border-color: var(--sup-brand, #1d4ed8) !important;
+    color: var(--sup-brand, #1d4ed8) !important;
+    animation: ccgPulseSync 1.1s ease-in-out infinite !important;
+}
+
+@keyframes ccgPulseSync {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+/* Indicador de conexión (Wi-Fi online/offline) siempre dentro del encabezado */
+.ccg-topbar-page-actions #conexion-indicator,
 .ccg-topbar-page-actions .conexion-indicator {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     width: 36px !important;
     height: 36px !important;
+    min-width: 36px !important;
     padding: 0 !important;
     border-radius: 10px !important;
     font-size: 0.88rem !important;
@@ -128,14 +186,15 @@
     overflow: visible !important;
 }
 
+.ccg-topbar-page-actions #conexion-indicator.offline,
 .ccg-topbar-page-actions .conexion-indicator.offline {
     border-color: rgba(220, 38, 38, 0.3) !important;
     background: #fef2f2 !important;
     color: #dc2626 !important;
 }
 
-/* Tooltip de conexión hacia abajo para no cortarse con el borde superior */
 .ccg-topbar-page-actions .conexion-tooltip {
+    position: absolute !important;
     top: calc(100% + 8px) !important;
     bottom: auto !important;
     left: 50% !important;
@@ -143,6 +202,11 @@
     transform: translateX(-50%) !important;
     white-space: nowrap !important;
     z-index: 1050 !important;
+    background: #0f172a !important;
+    color: #ffffff !important;
+    font-size: 0.72rem !important;
+    padding: 5px 9px !important;
+    border-radius: 7px !important;
 }
 
 /* Badges de pendientes / registros sobre botones del encabezado */
@@ -152,6 +216,7 @@
     top: -6px !important;
     right: -6px !important;
     min-width: 18px !important;
+    width: auto !important;
     height: 18px !important;
     padding: 0 5px !important;
     border-radius: 999px !important;
@@ -159,10 +224,10 @@
     color: #ffffff !important;
     font-size: 0.68rem !important;
     font-weight: 700 !important;
-    line-height: 18px !important;
+    line-height: 16px !important;
     text-align: center !important;
     border: 2px solid #ffffff !important;
-    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3) !important;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28) !important;
 }
 
 .ccg-topbar-page-actions .badge-header {
@@ -208,25 +273,10 @@ body.ccg-locked-pending > *:not(.ccg-shell-topbar):not(.swal2-container):not(#pe
     pointer-events: none !important;
 }
 
-/* ---------- Integración visual para páginas legadas CCG ---------- */
-body.ccg-integrated-page {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    background: var(--sup-bg, #f4f6fa) !important;
-    background-image: none !important;
-    color: var(--sup-text, #0f172a) !important;
-    padding-top: 0 !important;
-    margin: 0 !important;
-    min-height: 100vh;
-}
-
-/* Ocultar TODOS los encabezados legados ("Pisos Brillantes") porque ya existe .sup-topbar */
+/* ---------- Ocultar encabezados legados y títulos duplicados ---------- */
 body.ccg-integrated-page > .header,
 body.ccg-integrated-page #main-content > .header,
-body.ccg-integrated-page .pb-sticky-header {
-    display: none !important;
-}
-
-/* ---------- Eliminación de títulos duplicados debajo del encabezado ---------- */
+body.ccg-integrated-page .pb-sticky-header,
 body.ccg-integrated-page .page-title-wrap {
     display: none !important;
 }
@@ -240,17 +290,233 @@ body.ccg-hide-dup-title .form-card > .form-card-header:first-child {
     display: none !important;
 }
 
-/* Espaciado limpio superior para el contenido debajo del topbar */
+/* ---------- Espaciado y contenedores acordes a Gestión y Bienestar ---------- */
 body.ccg-integrated-page .main-container,
 body.ccg-integrated-page .tabs-container,
 body.ccg-integrated-page .container-main,
 body.ccg-integrated-page .container-custom,
-body.ccg-integrated-page .app-container {
-    margin-top: 16px !important;
+body.ccg-integrated-page .app-container,
+body.ccg-integrated-page .form-container {
+    margin-top: 18px !important;
 }
 
 body.ccg-integrated-page .sticky-tabs-wrapper {
     top: 59px !important;
+    background: var(--sup-bg, #f4f6fa) !important;
+}
+
+body.ccg-integrated-page .form-container,
+body.ccg-integrated-page .tabs-container,
+body.ccg-integrated-page .card,
+body.ccg-integrated-page .card-custom,
+body.ccg-integrated-page .form-card,
+body.ccg-integrated-page .top-controls-card,
+body.ccg-integrated-page .filters-panel,
+body.ccg-integrated-page .favs-bar,
+body.ccg-integrated-page .instrucciones-card {
+    background: var(--sup-surface, #ffffff) !important;
+    border: 1px solid var(--sup-border, #e2e8f0) !important;
+    border-radius: var(--sup-radius-lg, 16px) !important;
+    box-shadow: var(--sup-shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04)) !important;
+    color: var(--sup-text, #0f172a);
+}
+
+/* ---------- Pestañas (.tabs-header) al estilo .gb-subtabs de Gestión y Bienestar ---------- */
+body.ccg-integrated-page .tabs-header {
+    background: var(--sup-surface-muted, #f8fafc) !important;
+    background-image: none !important;
+    border-bottom: 1px solid var(--sup-border, #e2e8f0) !important;
+    padding: 6px !important;
+    gap: 6px !important;
+}
+
+body.ccg-integrated-page .tabs-header .tab-button,
+body.ccg-integrated-page .tabs-header .tab-btn {
+    border-radius: 10px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--sup-text-muted, #64748b) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    padding: 10px 14px !important;
+    margin-bottom: 0 !important;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+body.ccg-integrated-page .tabs-header .tab-button:hover:not(.active),
+body.ccg-integrated-page .tabs-header .tab-btn:hover:not(.active) {
+    background: rgba(148, 163, 184, 0.12) !important;
+    color: var(--sup-text, #0f172a) !important;
+}
+
+body.ccg-integrated-page .tabs-header .tab-button.active,
+body.ccg-integrated-page .tabs-header .tab-btn.active {
+    background: var(--sup-surface, #ffffff) !important;
+    color: var(--sup-brand, #1d4ed8) !important;
+    border-color: var(--sup-border, #e2e8f0) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.ccg-integrated-page .tabs-header .btn-nuevo-tab {
+    background: var(--sup-brand, #1d4ed8) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+}
+
+body.ccg-integrated-page .tabs-header .btn-nuevo-tab:hover {
+    background: var(--sup-brand-hover, #1e40af) !important;
+}
+
+/* ---------- Bloques de formulario (.question-container) estilo .gb-section-box ---------- */
+body.ccg-integrated-page .question-container {
+    background: var(--sup-surface-muted, #f8fafc) !important;
+    border: 1px solid var(--sup-border, #e2e8f0) !important;
+    border-left: 3px solid var(--sup-brand, #1d4ed8) !important;
+    border-radius: var(--sup-radius-md, 12px) !important;
+    box-shadow: none !important;
+    padding: 16px !important;
+}
+
+body.ccg-integrated-page .question-container label,
+body.ccg-integrated-page .form-group label,
+body.ccg-integrated-page .form-label {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 600 !important;
+    color: var(--sup-text-secondary, #475569) !important;
+}
+
+/* ---------- Campos de entrada unificados ---------- */
+body.ccg-integrated-page input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="color"]):not([type="file"]),
+body.ccg-integrated-page select,
+body.ccg-integrated-page textarea,
+body.ccg-integrated-page .form-control,
+body.ccg-integrated-page .form-select {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    border-radius: var(--sup-radius-sm, 10px) !important;
+    border: 1px solid var(--sup-border-strong, #cbd5e1) !important;
+    background-color: var(--sup-surface, #ffffff) !important;
+    color: var(--sup-text, #0f172a) !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+body.ccg-integrated-page input:not([type="checkbox"]):not([type="radio"]):focus,
+body.ccg-integrated-page select:focus,
+body.ccg-integrated-page textarea:focus,
+body.ccg-integrated-page .form-control:focus,
+body.ccg-integrated-page .form-select:focus {
+    border-color: var(--sup-brand, #1d4ed8) !important;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14) !important;
+    outline: none !important;
+}
+
+body.ccg-integrated-page input[readonly] {
+    background-color: var(--sup-surface-muted, #f8fafc) !important;
+    color: var(--sup-text-secondary, #475569) !important;
+}
+
+/* ---------- Botones principales y tarjetas de encabezado ---------- */
+body.ccg-integrated-page .btn-primary,
+body.ccg-integrated-page .submit-btn,
+body.ccg-integrated-page .btn-enviar,
+body.ccg-integrated-page .btn-generar,
+body.ccg-integrated-page button[type="submit"]:not(.btn-danger):not(.btn-secondary):not(.btn-outline-secondary):not(.btn-warning) {
+    background: var(--sup-brand, #1d4ed8) !important;
+    background-image: none !important;
+    border-color: var(--sup-brand, #1d4ed8) !important;
+    color: #ffffff !important;
+    border-radius: var(--sup-radius-sm, 10px) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+body.ccg-integrated-page .btn-primary:hover,
+body.ccg-integrated-page .submit-btn:hover,
+body.ccg-integrated-page .btn-enviar:hover,
+body.ccg-integrated-page .btn-generar:hover,
+body.ccg-integrated-page button[type="submit"]:not(.btn-danger):not(.btn-secondary):not(.btn-outline-secondary):not(.btn-warning):hover {
+    background: var(--sup-brand-hover, #1e40af) !important;
+    border-color: var(--sup-brand-hover, #1e40af) !important;
+}
+
+body.ccg-integrated-page .card-header {
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700 !important;
+}
+
+/* ---------- Armonización específica de pestañas de edificios, tarjetas y tablas ---------- */
+body.ccg-integrated-page .building-tab {
+    border-radius: 10px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700 !important;
+}
+
+body.ccg-integrated-page .building-tab.active {
+    background: var(--sup-brand, #1d4ed8) !important;
+    background-image: none !important;
+    border-color: var(--sup-brand, #1d4ed8) !important;
+    color: #ffffff !important;
+}
+
+body.ccg-integrated-page .nivel-pill.active {
+    background: var(--sup-brand, #1d4ed8) !important;
+    border-color: var(--sup-brand, #1d4ed8) !important;
+    color: #ffffff !important;
+}
+
+body.ccg-integrated-page .menu-item {
+    border-radius: 14px !important;
+    border: 1px solid var(--sup-border, #e2e8f0) !important;
+    box-shadow: var(--sup-shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04)) !important;
+}
+
+body.ccg-integrated-page .menu-item:hover {
+    border-color: var(--sup-brand, #1d4ed8) !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.ccg-integrated-page .info-message {
+    background: var(--sup-brand-soft, #eff6ff) !important;
+    border: 1px solid rgba(29, 78, 216, 0.2) !important;
+    border-left: 3px solid var(--sup-brand, #1d4ed8) !important;
+    color: var(--sup-brand, #1d4ed8) !important;
+    border-radius: 10px !important;
+}
+
+body.ccg-integrated-page .tab-content h1,
+body.ccg-integrated-page .tab-content h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--sup-text, #0f172a) !important;
+}
+
+body.ccg-integrated-page .tab-content h1:after,
+body.ccg-integrated-page .tab-content h2:after {
+    background-color: var(--sup-brand, #1d4ed8) !important;
+}
+
+body.ccg-integrated-page .modal-content {
+    border-radius: var(--sup-radius-lg, 16px) !important;
+    border: 1px solid var(--sup-border, #e2e8f0) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+body.ccg-integrated-page .offline-banner {
+    background: #fef2f2 !important;
+    background-image: none !important;
+    color: #dc2626 !important;
+    border-bottom: 1px solid rgba(220, 38, 38, 0.22) !important;
+    box-shadow: none !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
 }
 
 /* ---------- Pantalla de carga (#overlay) siempre centrada y legible ---------- */
@@ -323,44 +589,14 @@ body.ccg-integrated-page #scroll-bottom-button:hover {
     background-color: var(--sup-brand-hover, #1e40af) !important;
 }
 
-/* ---------- Tarjetas y formularios con diseño limpio de Gestión y Bienestar ---------- */
-body.ccg-integrated-page .form-container,
-body.ccg-integrated-page .card,
-body.ccg-integrated-page .card-custom,
-body.ccg-integrated-page .form-card,
-body.ccg-integrated-page .top-controls-card,
-body.ccg-integrated-page .filters-panel,
-body.ccg-integrated-page .favs-bar,
-body.ccg-integrated-page .instrucciones-card {
-    background: var(--sup-surface, #ffffff) !important;
-    border: 1px solid var(--sup-border, #e2e8f0) !important;
-    border-radius: var(--sup-radius-lg, 16px) !important;
-    box-shadow: var(--sup-shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04)) !important;
-    color: var(--sup-text, #0f172a);
-}
-
-body.ccg-integrated-page .card-header {
-    border-top-left-radius: 15px !important;
-    border-top-right-radius: 15px !important;
-}
-
-body.ccg-integrated-page .btn-primary {
-    background-color: var(--sup-brand, #1d4ed8) !important;
-    border-color: var(--sup-brand, #1d4ed8) !important;
-}
-
-body.ccg-integrated-page .btn-primary:hover {
-    background-color: var(--sup-brand-hover, #1e40af) !important;
-    border-color: var(--sup-brand-hover, #1e40af) !important;
-}
-
 /* ---------- Responsivo en móvil ---------- */
 @media (max-width: 720px) {
     .ccg-topbar-page-actions .header-btn span:not(.badge-header):not(.badge-pendientes) {
         display: none !important;
     }
-    .ccg-topbar-page-actions button.ccg-topbar-action-item,
+    .ccg-topbar-page-actions > button,
     .ccg-topbar-page-actions .header-btn,
+    .ccg-topbar-page-actions #sync-button,
     .ccg-topbar-page-actions .sync-button {
         padding: 0 8px !important;
     }
@@ -398,11 +634,14 @@ body.ccg-integrated-page .btn-primary:hover {
     .ccg-topbar-page-actions {
         gap: 5px;
     }
-    .ccg-topbar-page-actions button.ccg-topbar-action-item,
+    .ccg-topbar-page-actions > button,
     .ccg-topbar-page-actions .header-btn,
+    .ccg-topbar-page-actions #sync-button,
     .ccg-topbar-page-actions .sync-button,
+    .ccg-topbar-page-actions #conexion-indicator,
     .ccg-topbar-page-actions .conexion-indicator {
         min-width: 34px !important;
+        width: 34px !important;
         height: 34px !important;
     }
 }

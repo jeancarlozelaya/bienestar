@@ -919,6 +919,7 @@
     function forzarCierreSesion(motivoTexto) {
         detenerCelebracion();
         global.DB_BIENESTAR.limpiarSesion();
+        document.documentElement.classList.remove('gb-has-session');
         estado.sesion = null;
         estado.cumpleHoy = [];
 
@@ -947,6 +948,7 @@
         if (cel) cel.classList.remove('active');
 
         volverPasoIdentidad();
+        if (!estado.perfiles.length) cargarPerfilesPublicos();
         if (motivoTexto) {
             mostrarAlertaLogin(motivoTexto);
         }
@@ -977,6 +979,7 @@
     }
 
     async function entrarAlPortal(mostrarLoader) {
+        document.documentElement.classList.add('gb-has-session');
         const loginEl = document.getElementById('login-view');
         const appEl = document.getElementById('app-view');
         const btnTheme = document.getElementById('btnLoginTheme');
@@ -2192,11 +2195,12 @@
             }
         } catch (e) {}
 
-        await cargarPerfilesPublicos();
-
         if (tieneSesionValida) {
             estado.sesion = sesionGuardada;
             await entrarAlPortal(false);
+        } else {
+            document.documentElement.classList.remove('gb-has-session');
+            await cargarPerfilesPublicos();
         }
     });
 
