@@ -686,25 +686,45 @@
         return lista.find((p) => p.id === perfilId) || null;
     }
 
-    async function cargarPerfilesPublicos() {
-        const cached = global.DB_BIENESTAR.obtenerPerfiles();
-        if (cached.length) {
-            estado.perfiles = cached.filter((p) => p && p.id && !esPerfilComodines(p));
+    let _cargandoPerfilesPromise = null;
+
+    async function cargarPerfilesPublicos(forzarRed = false) {
+        if (!estado.perfiles.length) {
+            const cached = global.DB_BIENESTAR.obtenerPerfiles();
+            if (cached.length) {
+                estado.perfiles = cached.filter((p) => p && p.id && !esPerfilComodines(p));
+            }
+        }
+        if (estado.perfiles.length) {
             poblarSelectProyectosLogin();
         }
-        try {
-            const cat = await global.PB_GB_FB.obtenerCatalogoProyectos(false);
-            if (cat && Array.isArray(cat.proyectos) && cat.proyectos.length) {
-                estado.perfiles = cat.proyectos.filter((p) => p && p.id && !esPerfilComodines(p));
-                global.DB_BIENESTAR.guardarPerfiles(estado.perfiles);
-                poblarSelectProyectosLogin();
+        if (_cargandoPerfilesPromise) return _cargandoPerfilesPromise;
+
+        _cargandoPerfilesPromise = (async () => {
+            try {
+                let cat = await global.PB_GB_FB.obtenerCatalogoProyectos(forzarRed);
+                if ((!cat || !Array.isArray(cat.proyectos) || !cat.proyectos.length) && !forzarRed) {
+                    cat = await global.PB_GB_FB.obtenerCatalogoProyectos(true);
+                }
+                if (cat && Array.isArray(cat.proyectos) && cat.proyectos.length) {
+                    estado.perfiles = cat.proyectos.filter((p) => p && p.id && !esPerfilComodines(p));
+                    global.DB_BIENESTAR.guardarPerfiles(estado.perfiles);
+                    poblarSelectProyectosLogin();
+                } else if (!estado.perfiles.length) {
+                    const selProy = document.getElementById('login-proyecto');
+                    if (selProy) selProy.innerHTML = '<option value="">No se pudieron cargar proyectos. Toca para reintentar.</option>';
+                }
+            } catch (e) {
+                if (!estado.perfiles.length) {
+                    const selProy = document.getElementById('login-proyecto');
+                    if (selProy) selProy.innerHTML = '<option value="">Error cargando proyectos. Toca para reintentar.</option>';
+                }
+            } finally {
+                _cargandoPerfilesPromise = null;
             }
-        } catch (e) {
-            if (!estado.perfiles.length) {
-                const selProy = document.getElementById('login-proyecto');
-                if (selProy) selProy.innerHTML = '<option value="">Error cargando proyectos. Recarga la página.</option>';
-            }
-        }
+        })();
+
+        return _cargandoPerfilesPromise;
     }
 
     // ==================== LOGIN INTUITIVO EN 2 PASOS (FIREBASE) ====================
@@ -947,8 +967,16 @@
         if (reg) reg.style.display = 'none';
         if (cel) cel.classList.remove('active');
 
+        try {
+            localStorage.removeItem('pb_ccg_unlock_residuos_v1');
+            localStorage.removeItem('pb_ccg_unlock_encargadas_v1');
+        } catch (e) {}
+
         volverPasoIdentidad();
-        if (!estado.perfiles.length) cargarPerfilesPublicos();
+        if (estado.perfiles.length) {
+            poblarSelectProyectosLogin();
+        }
+        cargarPerfilesPublicos(false);
         if (motivoTexto) {
             mostrarAlertaLogin(motivoTexto);
         }
@@ -1045,6 +1073,7 @@
             if (cat && Array.isArray(cat.proyectos) && cat.proyectos.length) {
                 estado.perfiles = cat.proyectos.filter((p) => p && p.id && !esPerfilComodines(p));
                 global.DB_BIENESTAR.guardarPerfiles(estado.perfiles);
+                if (estado.pagina === 'index') poblarSelectProyectosLogin();
                 const perfilFresco = estado.perfiles.find((p) => p.id === estado.sesion.perfil.id);
                 if (perfilFresco) {
                     estado.sesion.perfil = perfilFresco;
@@ -2077,7 +2106,21 @@
                 mostrarAlertaLogin('');
                 actualizarSelectUbicacionLogin(selProy.value);
             });
+            const reintentarSiVacio = () => {
+                if (!estado.perfiles.length) {
+                    selProy.innerHTML = '<option value="">Cargando proyectos...</option>';
+                    cargarPerfilesPublicos(true);
+                }
+            };
+            selProy.addEventListener('focus', reintentarSiVacio);
+            selProy.addEventListener('mousedown', reintentarSiVacio);
         }
+
+        window.addEventListener('online', () => {
+            if (estado.pagina === 'index' && !estado.sesion && !estado.perfiles.length) {
+                cargarPerfilesPublicos(true);
+            }
+        });
 
         const inpId = document.getElementById('login-identidad');
         if (inpId) {
@@ -2206,7 +2249,7 @@
 
     function registrarServiceWorkerPWA() {
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-            navigator.serviceWorker.register('/sw.js').catch(() => {});
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
     }
 

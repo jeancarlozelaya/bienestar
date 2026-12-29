@@ -1,59 +1,59 @@
 // ==================== SERVICE WORKER · GESTIÓN Y BIENESTAR + CCG ====================
-const CACHE_NAME = 'pb-gb-ccg-v1.2.0';
-const APP_VERSION = '1.2.0';
+const CACHE_NAME = 'pb-gb-ccg-v1.2.1';
+const APP_VERSION = '1.2.1';
 
 const CORE_ASSETS = [
-    '/',
-    '/index.html',
-    '/permisos.html',
-    '/buzon.html',
-    '/encuesta.html',
-    '/carnet.html',
-    '/participacion.html',
-    '/cumpleanos.html',
-    '/manifest.json',
-    '/cumplea%C3%B1os.mp3',
-    '/img/Icono.png',
-    '/img/pwa/icon-192.png',
-    '/img/pwa/icon-512.png',
-    '/img/pwa/icon-512-maskable.png',
-    '/css/gestion-bienestar.css',
-    '/css/ccg-theme.css',
-    '/js/config-bienestar.js',
-    '/js/mensajes-motivacionales.js',
-    '/js/db-bienestar.js',
-    '/js/bienestar-firebase.js',
-    '/js/gestion-bienestar.js',
-    '/js/ccg-shell.js',
+    './',
+    './index.html',
+    './permisos.html',
+    './buzon.html',
+    './encuesta.html',
+    './carnet.html',
+    './participacion.html',
+    './cumpleanos.html',
+    './manifest.json',
+    './cumplea%C3%B1os.mp3',
+    './img/Icono.png',
+    './img/pwa/icon-192.png',
+    './img/pwa/icon-512.png',
+    './img/pwa/icon-512-maskable.png',
+    './css/gestion-bienestar.css',
+    './css/ccg-theme.css',
+    './js/config-bienestar.js',
+    './js/mensajes-motivacionales.js',
+    './js/db-bienestar.js',
+    './js/bienestar-firebase.js',
+    './js/gestion-bienestar.js',
+    './js/ccg-shell.js',
 
     // Menús CCG
-    '/ccg/index.html',
-    '/ccg/residuos.html',
-    '/ccg/encargadas.html',
-    '/ccg/rutinas.html',
-    '/ccg/primeros-pasos.html',
+    './ccg/index.html',
+    './ccg/residuos.html',
+    './ccg/encargadas.html',
+    './ccg/rutinas.html',
+    './ccg/primeros-pasos.html',
 
     // Módulos CCG con soporte offline prioritario (de sw-index.js)
-    '/ccg/control-llaves.html',
-    '/ccg/grupos-whatsapp.html',
-    '/ccg/rutinas-limpieza.html',
-    '/ccg/desglose-rutinas.html',
-    '/ccg/liberacion-responsabilidad.html',
-    '/ccg/peps-insumos.html',
-    '/ccg/registro-residuos.html',
-    '/ccg/reporte-fallas.html',
-    '/ccg/requisiciones-bodega.html',
-    '/ccg/gestion-equipos.html',
-    '/ccg/soluciones-quimicas.html',
-    '/ccg/revision-bitacoras.html',
+    './ccg/control-llaves.html',
+    './ccg/grupos-whatsapp.html',
+    './ccg/rutinas-limpieza.html',
+    './ccg/desglose-rutinas.html',
+    './ccg/liberacion-responsabilidad.html',
+    './ccg/peps-insumos.html',
+    './ccg/registro-residuos.html',
+    './ccg/reporte-fallas.html',
+    './ccg/requisiciones-bodega.html',
+    './ccg/gestion-equipos.html',
+    './ccg/soluciones-quimicas.html',
+    './ccg/revision-bitacoras.html',
 
     // Resto de módulos CCG (interfaz disponible sin conexión)
-    '/ccg/trazabilidad-residuos.html',
-    '/ccg/consulta-requisiciones.html',
-    '/ccg/datos-equipos.html',
-    '/ccg/inventario-insumos.html',
-    '/ccg/actualizacion-datos.html',
-    '/ccg/material-apoyo.html'
+    './ccg/trazabilidad-residuos.html',
+    './ccg/consulta-requisiciones.html',
+    './ccg/datos-equipos.html',
+    './ccg/inventario-insumos.html',
+    './ccg/actualizacion-datos.html',
+    './ccg/material-apoyo.html'
 ];
 
 const CDN_ASSETS = [
@@ -154,7 +154,7 @@ self.addEventListener('fetch', (event) => {
                     return caches.match(event.request, { ignoreSearch: true }).then((cached) => {
                         if (cached) return cached;
                         if (event.request.mode === 'navigate') {
-                            return caches.match('/index.html');
+                            return caches.match('./index.html');
                         }
                         return new Response('', { status: 503, statusText: 'Offline' });
                     });
